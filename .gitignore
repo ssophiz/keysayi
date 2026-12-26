@@ -2,9 +2,10 @@ __pycache__/
 *.pyc
 .env
 .env.*
-snapshot.json
 *.part
 *.key
 *.pem
 .DS_Store
 Thumbs.db
+
+snapshot.json

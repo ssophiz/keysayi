@@ -28,7 +28,11 @@ def build(data,guide=False):
     rendered=tmpl.replace('__APP_CODE__',code).replace('__SOURCES_JSON__',encode(evidence)).replace('__SNAPSHOT_JSON__',encode(data)).replace('__GUIDE_MODE__',encode(guide))
     assert 'grk_' not in rendered and 'Authorization:' not in rendered and 'ssophiz@' not in rendered
     dest=R/'dist';dest.mkdir(exist_ok=True)
-    (dest/'index.html').write_text(rendered,encoding='utf8')
+    (dest/'compare').mkdir(exist_ok=True)
+    (dest/'compare'/'index.html').write_text(rendered,encoding='utf8')
+    if data is not None:
+        import stories
+        (dest/'index.html').write_text(stories.render(data,encode),encoding='utf8')
     print('Built','GUIDE' if guide else 'DEMO' if data is None else 'GENRANK API',len(rendered))
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

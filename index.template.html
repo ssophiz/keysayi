@@ -1,13 +1,13 @@
 <!doctype html><html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>가족 공유를 끊으면 비밀번호도 사라질까? · 키사이</title>
-<link rel="canonical" href="https://keysayi.ssophiz.chatgpt.site/">
+<title>일곱 가지 비밀번호 관리자 비교 · 키사이</title>
+<link rel="canonical" href="https://keysayi.ssophiz.chatgpt.site/compare/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="가족 공유를 끊으면 비밀번호도 사라질까? · 키사이">
+<meta property="og:title" content="일곱 가지 비밀번호 관리자 비교 · 키사이">
 <meta property="og:description" content="가족이 바뀌거나 휴대폰을 잃어버렸을 때, 일곱 가지 앱에서 무엇을 확인할지 골라보세요.">
-<meta property="og:image" content="https://keysayi.ssophiz.chatgpt.site/og.png">
+<meta property="og:image" content="https://keysayi.ssophiz.chatgpt.site/compare-og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://keysayi.ssophiz.chatgpt.site/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://keysayi.ssophiz.chatgpt.site/compare/"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="가족이 공유를 그만두면 어떻게 될까요? AI 응답에서 찾은 이름과 일곱 제품의 공식 문서를 나란히 살펴보세요.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
@@ -141,15 +141,44 @@ footer details{margin-top:0}
 @media(max-width:880px){.journal{grid-template-columns:1fr;gap:12px;padding:12px 12px 20px}}
 @media(max-width:550px){.journal{margin:0 0 14px;padding:9px 5px 18px}.jdata td{font-size:.93rem}.jdata tr>*{padding:7px 4px}.jdata tbody th,.jdata thead th{font-size:.84rem}.jdata td{width:19%}.jcopy p{font-size:.94rem}.jcopy h2{font-size:1.29rem}.jdata button{width:100%}.edition{font-size:.8rem}.actions button{font-size:.85rem;padding:8px}}
 @media print{.journal,.indexnav,#permalink{display:none!important}}
+#joint{margin:20px 0 0;padding:clamp(16px,2.3vw,30px);border:1px solid #bed8d0;border-radius:19px;background:#f5fbf6;color:#123d34}
+#joint .jtop,.together{display:flex;align-items:center;gap:20px;justify-content:space-between}
+#joint .jtop h2{margin:0;letter-spacing:-.035em}
+#joint p,#joint details{margin:10px 0 0;line-height:1.58;font-size:.93rem}
+#joint .compareNames{display:grid;gap:10px;flex:0 0 35%;min-width:0}
+#joint label{font-size:.9rem;font-weight:670;display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
+#joint select{padding:10px 23px 10px 10px;color:#1b423a;background:white;border:1px solid #a1bdb3;width:100%;min-width:0;height:44px;border-radius:8px;font:inherit;appearance:auto}
+#joint select:disabled{opacity:1}
+#tryExact{padding:10px 17px;border-radius:25px;background:#174b3c;color:#fff;font-size:.9rem;font-weight:650;border:0}
+#joint button:focus-visible,#joint select:focus-visible{outline:3px solid #b25617;outline-offset:3px}
+#joint .together{margin:15px 0}
+#rangeRows{flex:1;min-width:0}
+#rangeRows div{display:grid;width:100%;grid-template-columns:1fr 1.65fr 1fr;gap:10px;align-items:center;font-size:.91rem;min-height:41px;border-bottom:1px solid #caddd2;padding:6px 8px;font-variant-numeric:tabular-nums}
+#rangeRows a{color:#12493e;text-decoration:underline;text-underline-offset:4px;font-weight:670}
+#rangeRows .now{background:#dfefe4}
+#rangeRows strong{font-size:1.02rem;text-align:right;white-space:nowrap}
+#rangeRows span{text-align:center}
+#proof{font-weight:650}
+#joint details{border:0;padding:0}
+#joint summary{font-size:.88rem}
+#jointIntro{color:#42645c}
+#copyCheck{margin-top:15px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#1a4942;font-size:15px}
+#copyCheck[hidden],#joint[hidden],#tryExact[hidden]{display:none}
+#copyChoice{appearance:auto;font:inherit;background:white;color:#174b3c;border:1px solid #98b2a8;min-width:115px;padding:8px;border-radius:7px}
+@media(max-width:1024px){#joint .compareNames{flex-basis:41%}#joint label{grid-template-columns:74px minmax(0,1fr)}}
+@media(max-width:880px){.together{display:block}#joint .compareNames{margin-bottom:12px}#joint .jtop{align-items:flex-start;flex-wrap:wrap;gap:10px}}
+@media(max-width:560px){#rangeRows div{grid-template-columns:1fr 1.12fr;gap:2px 4px;padding:8px}#rangeRows strong{grid-column:2;grid-row:1/3}#rangeRows span{font-size:.78rem;white-space:nowrap;text-align:left}#joint select{font-size:.82rem}#joint .jtop h2{font-size:1.18rem}#joint label{display:flex;align-items:stretch;flex-direction:column;gap:4px}}
+@media print{#joint,#copyCheck{display:none!important}}
+
 </style></head><body>
 <header><div class="container head">
 <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#133f39"/><path d="M9 24L19 14m-6 6 4 4" stroke="#cef98c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="13" r="6" fill="#133f39" stroke="#cef98c" stroke-width="3.5"/></svg>키사이<span>가족 비밀번호 관리자 비교</span></div>
-<div class="source">데이터 출처 <a href="https://www.genrank.com/ko-kr/c/software-security-passwords" target="_blank" rel="noopener noreferrer">GenRank.com</a></div>
+<div class="source"><a href="../index.html">← 두 화면 실험</a></div>
 </div></header>
 <main class="container">
 <div class="hero"><div class="copy"><p class="eyebrow"><svg width="16" height="17" viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="7.5" width="11" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>비밀번호 입력 없이 비교</p>
-<h1>가족 공유를 끊으면,<br>비밀번호도 사라질까?</h1>
-<p class="intro">가족 요금제에서 빠진 동생, 어제 받은 암호로 로그인할 수 있을까요? <br>우리 집에서 쓰는 앱을 고르면 확인할 일을 짚어 드려요.</p></div>
+<h1>우리 집에서 쓰는<br>두 앱을 골라 보세요</h1>
+<p class="intro"><a href="#comparetitle">공유 종료와 복구 절차 확인 ↓</a><br>체크한 항목은 메모로 저장할 수 있어요.</p></div>
 <picture aria-hidden="true">
 <svg viewBox="0 0 480 262" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -183,7 +212,7 @@ footer details{margin-top:0}
 <div class="row"><h2 id="qtitle">질문별 AI 언급 횟수</h2><span class="pill" id="datastatus"></span></div>
 <p class="sub" id="datacaption"></p>
 <div class="switch" id="questions" role="group" aria-label="AI에게 물은 기준"><button data-key="family">가족 공유</button><button data-key="trust">신뢰도</button><button data-key="value">가성비</button></div>
-<div aria-live="polite"><h3 id="question"></h3><div id="qmeta"></div><div id="origin" class="mini"></div></div>
+<div aria-live="polite"><h3 id="question"></h3><div id="qmeta"></div><p id="fresh" class="mini" role="status"></p><div id="origin" class="mini"></div></div>
 <div id="plot" role="list" aria-label="질문에 답한 정상 AI 응답 중 표기별 언급 횟수"></div>
 <button id="more" class="minibutton"></button>
 <div id="moment"></div>
@@ -206,23 +235,38 @@ footer details{margin-top:0}
 <div class="note"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v6m0-10v2"/></svg><span id="caution"></span></div>
 <p class="stamp">2026.12.26 확인 · 요금제나 기기에 따라 방법이 달라질 수 있어요.</p>
 </section></div>
+<section id="joint" aria-label="선택한 두 표기가 함께 나온 응답의 범위" hidden>
+<div class="jtop"><h2>두 이름, 한 답에서 몇 번 만났을까?</h2><button id="tryExact">건수가 딱 맞는 예시</button></div>
+<p id="jointIntro">두 표기를 고르면 같은 주의 세 질문을 함께 살펴볼 수 있어요.</p>
+<div class="together">
+<div class="compareNames">
+<label>첫 번째 표기<select id="aliasA"></select></label>
+<label>두 번째 표기<select id="aliasB"></select></label>
+</div>
+<div id="rangeRows" aria-live="polite"></div>
+</div>
+<p id="proof"></p>
+<details><summary>가능한 범위와 집계 기준</summary><p>정상 응답이 5건일 때 표기 두 개가 각 3건에 나오면 칸이 하나 모자라요. 최소 1건이 겹치며, 두 표기가 같은 세 칸에 모두 나올 수도 있어요. 두 표기의 횟수를 더하고 응답 수를 뺀 값과 0 중 큰 쪽이 하한, 두 횟수 중 작은 쪽이 상한입니다.</p><p>표기가 보이지 않으면 이 집계에서 0건입니다. 원문에서 언급됐는지, 실제로 무엇을 추천했는지, 두 제품의 보안 수준은 알 수 없습니다. 표기가 달라도 제품 도움말은 같을 수 있습니다.</p></details>
+</section>
+
 <section class="plan" aria-labelledby="checktitle">
 <div class="row"><h2 id="checktitle"><span id="plantitle">가족과 확인할 일</span><span id="progress" class="pill" aria-live="polite"></span></h2>
 <div class="actions"><button id="shareLink">두 앱 비교 링크</button><button id="download">메모 저장</button><button id="print" class="primary">인쇄 · PDF</button></div></div>
+<label id="copyCheck" for="copyChoice">따로 보낸 비밀번호 사본이 있나요?<select id="copyChoice"><option value="unknown">잘 모르겠어요</option><option value="sent">보냈어요</option><option value="none">보낸 적 없어요</option></select></label>
 <div id="tasks"></div>
-<div class="links"><span class="mini">앱이나 상황을 바꾸면 체크가 풀려요. 필요하면 먼저 메모로 저장하세요.</span><button id="reset">체크 해제</button></div>
+<div class="links"><span class="mini">앱이나 상황을 바꾸면 체크가 풀려요. 표기만 바꾸면 유지돼요. 필요하면 먼저 메모로 저장하세요.</span><button id="reset">체크 해제</button></div>
 <p id="announce" role="status"></p><p id="permalink" class="mini"></p>
 </section></main>
 <nav class="container indexnav" aria-label="제품과 질문별 안내">
-<details><summary>제품별 도움말과 질문 찾아보기</summary>
+<details open><summary>제품별 도움말과 질문 찾아보기</summary>
 <p>가족 요금제를 떠나기 전에 공유 보관함과 전송한 사본을 확인하세요. 계정을 되찾는 과정에서 복구 연락처가 맡는 일도 앱마다 다릅니다.</p>
-<div class="navlinks"><a href="product/1password/">1Password</a><a href="product/bitwarden/">Bitwarden</a><a href="product/apple/">Apple 암호</a><a href="product/google/">Google 비밀번호 관리자</a><a href="product/proton/">Proton Pass</a><a href="product/dashlane/">Dashlane</a><a href="product/nordpass/">NordPass</a></div>
-<div class="navlinks"><a href="question/family/">가족과 함께 쓰기</a><a href="question/trust/">신뢰할 수 있는 앱</a><a href="question/value/">가성비 따져 보기</a></div>
+<div class="navlinks"><a href="../product/1password/index.html">1Password</a><a href="../product/bitwarden/index.html">Bitwarden</a><a href="../product/apple/index.html">Apple 암호</a><a href="../product/google/index.html">Google 비밀번호 관리자</a><a href="../product/proton/index.html">Proton Pass</a><a href="../product/dashlane/index.html">Dashlane</a><a href="../product/nordpass/index.html">NordPass</a></div>
+<div class="navlinks"><a href="../question/family/index.html">가족과 함께 쓰기</a><a href="../question/trust/index.html">신뢰할 수 있는 앱</a><a href="../question/value/index.html">가성비 따져 보기</a></div>
 </details></nav>
-<footer class="container"><div class="row"><span>출처: <a href="https://www.genrank.com/ko-kr/c/software-security-passwords" target="_blank" rel="noopener noreferrer">GenRank.com</a> · 제품별 공식 도움말</span>
+<footer class="container"><div class="row"><span>출처 <a href="https://www.genrank.com/ko-kr/c/software-security-passwords" target="_blank" rel="noopener noreferrer">GenRank.com</a> · 제품별 공식 도움말</span>
 <details><summary>제작 정보 및 AI 활용</summary>
 <p>키사이 · ssophiz. 기획과 자료 조사, 코드 작성과 테스트, 문안 및 시연 제작은 OpenAI의 ChatGPT와 Codex가 주도했습니다. 제휴 광고는 없습니다.</p>
-<p>비밀번호를 입력받지 않습니다. 선택과 체크 내용은 서버로 보내지 않습니다. 외부 문서 링크를 누르면 해당 업체 사이트가 열립니다.</p>
+<p>비밀번호를 입력받지 않습니다. 복사한 링크에는 제품과 공개 표기, 질문, 상황만 담깁니다. 체크한 항목과 사본에 대한 답은 이 창에만 남습니다. 외부 문서 링크를 누르면 해당 업체 사이트가 열립니다.</p>
 </details></div></footer>
 <script>
 const evidence=__SOURCES_JSON__;

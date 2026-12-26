@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://keysayi.ssophiz.chatgpt.site/</loc></url>
+  <url><loc>https://keysayi.ssophiz.chatgpt.site/compare/</loc></url>
   <url><loc>https://keysayi.ssophiz.chatgpt.site/product/1password/</loc></url>
   <url><loc>https://keysayi.ssophiz.chatgpt.site/product/bitwarden/</loc></url>
   <url><loc>https://keysayi.ssophiz.chatgpt.site/product/apple/</loc></url>
@@ -11,4 +12,5 @@
   <url><loc>https://keysayi.ssophiz.chatgpt.site/question/family/</loc></url>
   <url><loc>https://keysayi.ssophiz.chatgpt.site/question/trust/</loc></url>
   <url><loc>https://keysayi.ssophiz.chatgpt.site/question/value/</loc></url>
+  <url><loc>https://keysayi.ssophiz.chatgpt.site/category/family/</loc></url>
 </urlset>

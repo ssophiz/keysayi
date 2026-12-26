@@ -1,0 +1,64 @@
+{
+  "api": "GenRank.com v2",
+  "date": "2026-12-26",
+  "questions": {
+    "family": {
+      "question": "가족이 함께 쓰기 좋은 비밀번호 관리자는?",
+      "slug": "password-managers-families-ko",
+      "week": "2026-12-20",
+      "n": 5,
+      "excluded": 1,
+      "counts": {
+        "1Password Family": 2,
+        "Bitwarden Families": 2,
+        "Proton Pass Family": 2,
+        "Dashlane Family": 1,
+        "Apple Passwords": 2,
+        "1Password": 3,
+        "Bitwarden": 3,
+        "프로톤 패스": 1,
+        "Google 비밀번호 관리자": 3,
+        "껌락": 1,
+        "대시레인": 1
+      }
+    },
+    "trust": {
+      "question": "가장 신뢰할 수 있는 비밀번호 관리자는?",
+      "slug": "trusted-password-managers-ko",
+      "week": "2026-12-20",
+      "n": 5,
+      "excluded": 1,
+      "counts": {
+        "Bitwarden": 5,
+        "1Password": 3,
+        "Keeper": 1,
+        "NordPass": 3,
+        "프로톤 패스": 1,
+        "애플": 1,
+        "대시레인": 2
+      }
+    },
+    "value": {
+      "question": "가성비 좋은 비밀번호 관리자는?",
+      "slug": "password-managers-offer-value-ko",
+      "week": "2026-12-20",
+      "n": 5,
+      "excluded": 1,
+      "counts": {
+        "Bitwarden": 5,
+        "프로톤 패스": 4,
+        "NordPass": 2,
+        "1Password": 2,
+        "KeePassXC": 2,
+        "iCloud Keychain": 2,
+        "Google 비밀번호 관리자": 1,
+        "Google Drive": 1,
+        "OneDrive": 1,
+        "Bitwarden Premium": 1,
+        "Bitwarden Families": 1,
+        "Apple Passwords": 1,
+        "대시레인": 1
+      }
+    }
+  }
+}

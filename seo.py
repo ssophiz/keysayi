@@ -1,7 +1,7 @@
-"""Generate public, script-free product and question pages after build.py.
+"""Generate script-free product, question and category pages after build.py.
 
 Run python -B seo.py with Pillow installed. This reads no credentials and makes
-no network requests. Existing dist/index.html is left untouched. On systems
+no network requests. Existing main and comparison apps are left untouched. On systems
 without Malgun Gothic install the Noto Sans KR variable font locally.
 """
 from datetime import date
@@ -16,11 +16,19 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent
 BASE = 'https://keysayi.ssophiz.chatgpt.site/'
 QUESTION = 'https://www.genrank.com/ko-kr/q/'
-TITLE = '가족 공유를 끊으면 비밀번호도 사라질까?'
+CATEGORY = 'https://www.genrank.com/ko-kr/c/software-security-passwords'
+ROOT_LINK = '../../index.html'
+COMPARE = '../../compare/index.html'
+OVERVIEW = '../../category/family/index.html'
+SHARE = {
+    'family': ('가족이 함께 쓰는', '비밀번호 관리자'),
+    'trust': ('내 계정을 되찾을 때', '누가 도울 수 있을까?'),
+    'value': ('어떤 요금제가', '우리 집에 맞을까?'),
+}
 TOPIC = {
     'family': ('가족 공유', 'password-managers-families-ko', '가족이 함께 쓰기 좋은 비밀번호 관리자는?',
                '가족 요금제를 그만둘 때 공유 보관함과 이미 받은 사본이 어떻게 되는지 살펴보세요.',
-               'proton', 'bitwarden', 'share'),
+               '1password', 'proton', 'share'),
     'trust': ('신뢰도', 'trusted-password-managers-ko', '가장 신뢰할 수 있는 비밀번호 관리자는?',
               '휴대폰을 잃어버렸다고 생각해 보세요. 누가 복구를 시작하고 누가 마무리하는지 확인하면 필요한 준비가 보입니다.',
               'apple', '1password', 'recover'),
@@ -57,19 +65,25 @@ h2{font-size:1.23rem;line-height:1.4;letter-spacing:-.04em;margin-bottom:10px}h3
 .source{font-size:.92rem;margin-top:12px;color:#435b52}nav,footer{border-top:1px solid #d6e2da;padding-top:22px;margin-top:28px}
 .links{gap:8px 20px}.links a{display:inline-block;padding:5px 0}.url{display:block;font-size:.88rem;word-break:break-all}
 footer{margin-top:0;font-size:.92rem;padding-bottom:38px;color:#40594f}footer p{margin-top:12px}
+.readout{border-top:1px solid #bfd3c6;margin-top:16px;padding-top:12px;font-size:.94rem;font-variant-numeric:tabular-nums}
+.readout h3{margin:0 0 6px}.readout ul{padding-left:21px;margin:6px 0 10px}
+.readout li{margin:5px 0}.readout strong{color:#0a4839}
+.source a,footer a{display:inline-block}.source time{font-variant-numeric:tabular-nums}
+.summary{margin:24px 0;color:#1a483d}.summary a{font-weight:700}
+details{margin-top:15px}summary{cursor:pointer;text-decoration:underline;text-underline-offset:.24em}
 @media(max-width:680px){.cards{grid-template-columns:1fr;gap:12px;margin-top:22px}header div,main,footer{width:90%}
 .cards section,.box{padding:18px}main{padding-top:28px}.intro{font-size:1.05rem}header a:last-child{font-size:.94rem}}
 """
 
 
-def make_og():
+def make_og(line1, line2, subtitle, caption, accent='#d4f783'):
     # Render at double resolution for clear diagonals and Korean letterforms.
     fonts = [Path('C:/Windows/Fonts/NotoSansKR-VF.ttf'), Path('C:/Windows/Fonts/malgunbd.ttf'),
              ROOT / 'NotoSansKR-VF.ttf', Path('/usr/share/fonts/truetype/noto/NotoSansKR-VF.ttf')]
     path = next((p for p in fonts if p.exists()), None)
     if not path:
         raise RuntimeError('Install NotoSansKR-VF.ttf alongside seo.py or install Malgun Gothic.')
-    forest, lime, cream = '#133f39', '#d4f783', '#fffef5'
+    forest, lime, cream = '#133f39', accent, '#fffef5'
     im = Image.new('RGB', (2400, 1260), forest)
     pen = ImageDraw.Draw(im)
 
@@ -84,11 +98,11 @@ def make_og():
         raise ValueError('Preview text too wide')
 
     label(76, 58, '키사이', 46, 190, lime, 880)
-    label(235, 77, '가족 비밀번호 관리자 비교', 25, 450, cream, 500)
+    label(235, 77, subtitle, 25, 720, cream, 500)
     pen.line((152, 273, 2248, 273), fill='#51766c', width=3)
-    label(72, 213, '가족 공유를 끊으면', 77, 734, cream, 850)
-    label(72, 327, '비밀번호도 사라질까?', 77, 740, lime, 850)
-    label(76, 522, '공유 종료와 계정 복구를 제품별 공식 도움말로 확인하세요.', 25, 935, cream, 520)
+    label(72, 213, line1, 77, 735, cream, 850)
+    label(72, 327, line2, 77, 735, lime, 850)
+    label(76, 522, caption, 25, 1030, cream, 520)
     # Two upright house keys with distinct teeth, connected by a common ring.
     pen.ellipse((1740, 371, 2160, 791), outline='#7aa693', width=25)
     for x, y, color, sign in [(1770, 605, cream, -1), (2100, 648, lime, 1)]:
@@ -109,29 +123,57 @@ def anchor(url, label, cls=''):
 
 
 def compare(a, b, topic, mode):
-    return BASE+'?'+urlencode({'a':a, 'b':b, 'q':topic, 'case':mode})
+    return COMPARE+'?'+urlencode({'a':a, 'b':b, 'q':topic, 'case':mode})
 
 
-def read_index(text):
-    # Only the start date and a validated public question slug can enter the HTML.
-    match = re.search(r'^\s*const\s+snapshot\s*=\s*(null|\{.*\})\s*;\s*$', text, re.M)
-    if not match:
-        raise ValueError('Build dist/index.html first.')
-    snap = json.loads(match[1])
-    if snap is None:
-        return {k: (v[1], None) for k, v in TOPIC.items()}
+def read_measurements(root):
+    # Both inputs contain aggregates only. Never ingest the original answers.
+    snapshot = root / 'snapshot.json'
+    if snapshot.is_file():
+        snap = json.loads(snapshot.read_text('utf8'))
+    else:
+        text = (root / 'dist/compare/index.html').read_text('utf8')
+        match = re.search(r'^\s*const\s+snapshot\s*=\s*(\{.*\})\s*;\s*$', text, re.M)
+        if not match:
+            raise ValueError('Provide snapshot.json or build the live comparison tool first.')
+        snap = json.loads(match[1])
     if snap['api'] != 'GenRank.com v2':
         raise ValueError('Unexpected data source')
-    result = {}
+    q = snap['questions']
     for key, spec in TOPIC.items():
-        q = snap['questions'][key]
-        week = date.fromisoformat(q['week'])
-        if week.weekday() != 6 or q['slug'] != spec[1]:
-            raise ValueError('Recheck publication week and question paths')
-        result[key] = (spec[1], week.isoformat())
-    if len({week for _,week in result.values()}) != 1:
-        raise ValueError('Inconsistent weeks')
-    return result
+        item = q[key]
+        start = date.fromisoformat(item['week'])
+        if (start.weekday() != 6 or start > date.fromisoformat(snap['date'])
+                or item['slug'] != spec[1] or item['question'] != spec[2]):
+            raise ValueError('Recheck measurement week and question paths')
+        n = item['n']
+        if (type(n) != int or not 0 < n <= 10000 or type(item['excluded']) != int
+                or item['excluded'] < 0 or not item['counts']
+                or not all(type(v) == int and 0 < v <= n for v in item['counts'].values())):
+            raise ValueError('Invalid counts')
+    if set(q) != set(TOPIC) or len({item['week'] for item in q.values()}) != 1:
+        raise ValueError('Inconsistent weeks or questions')
+    return q
+
+
+def readout(item, products):
+    """Keep plan names separate. An answer may mention multiple names at once."""
+    week = item['week']
+    n = item['n']
+    rows = []
+    for p in products:
+        aliases = {label.casefold() for label in [p['name'], *p['aliases']]}
+        counts = [(name, count) for name, count in item['counts'].items() if name.casefold() in aliases]
+        if counts:
+            for name, count in sorted(counts, key=lambda t: (-t[1], t[0])):
+                rows.append(f'<li>{h(name)} <strong>{count}/{n}건</strong></li>')
+        else:
+            rows.append(f'<li>{h(p["name"])} · 확인한 표기 중 언급 없음</li>')
+    source = anchor(QUESTION+item['slug'], '출처 GenRank.com · '+item['question'])
+    return (f'<section class="readout"><h3>{source}</h3>'
+            f'<p class="source"><time datetime="{week}">{week.replace("-", ".")}</time> 시작 주'
+            f' · 정상 응답 {n}건 · 빈 답변 또는 오류 {item["excluded"]}건 제외</p>'
+            '<ul>'+''.join(rows)+'</ul></section>')
 
 
 def card(p, mode, heading):
@@ -143,37 +185,73 @@ def card(p, mode, heading):
             +anchor(ref['url'], p['name']+' 공식 도움말 · '+ref['source'])+'</section>')
 
 
+def preview(group, key, records):
+    if group == 'product':
+        return make_og(records[key]['name'], '공유 종료와 복구', '제품별 도움말',
+                       PAIR[key][2])
+    if group == 'question':
+        return make_og(*SHARE[key], '질문별 안내 · '+TOPIC[key][0], TOPIC[key][3], '#ffcd96')
+    return make_og('가족의 비밀번호,', '누구에게 남을까?', '가족 공유 안내',
+                   '일곱 제품의 공유 종료와 계정 복구 방법을 한곳에서 찾으세요.', '#b3e2df')
+
+
 def render(group, key, records, measurements):
-    path = f'{group}/{key}/'
-    canonical = BASE + path
-    is_product = group=='product'
-    if is_product:
+    canonical = BASE + f'{group}/{key}/'
+    image = canonical + 'og.png'
+    if group == 'product':
         p = records[key]
         b, topic, intro = PAIR[key]
         a = key
         title = p['name']+' 공유 종료와 계정 복구 방법'
-        desc = p['name']+'의 가족 공유와 복구 절차를 확인하세요. '+intro
+        desc = p['name']+'에서 가족 공유를 끝내고 계정을 되찾는 절차를 확인하세요. '+intro
         label = '제품별 도움말'
         cards = ''.join(card(p, m, HEAD[m]) for m in HEAD)
-        extra = '공유 종료 전에는 이미 전달된 사본도 확인하세요. 복구 코드나 암호는 메모에 적지 마세요.'
+        extra = '이미 전한 사본이 있는지 확인하세요. 복구 코드나 암호는 점검 메모에 적지 마세요.'
         links = ''.join(anchor(compare(a,b,topic,m), t+' 비교', 'cta') for m,t in HEAD.items())
-    else:
+        data = ''.join(readout(measurements[k], [p]) for k in TOPIC)
+        scope = p['name']+' 관련 표기'
+    elif group == 'question':
         topic = key
         label,_,title,intro,a,b,mode = TOPIC[key]
         label = '가족과 함께 고르는 기준 · '+label
-        desc = intro+' '+records[a]['name']+'와 '+records[b]['name']+'의 공식 절차를 살펴보세요.'
+        desc = intro+' '+records[a]['name']+' 및 '+records[b]['name']+'의 공식 절차를 살펴보세요.'
         cards = ''.join(card(records[i],mode,records[i]['name']) for i in (a,b))
-        extra = '질문을 고를 때는 실제로 쓸 기기와 요금제를 함께 고려하세요. AI가 특정 제품을 언급한 횟수로 보안 수준을 평가할 수는 없습니다.'
+        extra = '두 제품의 공식 설명을 읽고 지금 쓰는 기기와 요금제에서 가능한 절차를 골라 보세요.'
         links = anchor(compare(a,b,topic,mode), '두 제품 비교하고 메모 만들기', 'cta')
-    slug, week = measurements[topic]
-    source = anchor(QUESTION+slug, 'GenRank.com · '+TOPIC[topic][2])
-    status = '메인 비교 화면의 집계 주 시작일은 '+week+'입니다.' if week else '현재 질문 원문과 제품별 공식 도움말을 연결합니다.'
-    others = ''.join(anchor(BASE+'product/'+i+'/', p['name']) for i,p in records.items() if i!=key)
-    topics = ''.join(anchor(BASE+'question/'+k+'/', row[0]) for k,row in TOPIC.items() if k!=key)
+        data = readout(measurements[topic], [records[a], records[b]])
+        scope = '두 제품과 관련된 표기'
+    else:
+        a,b = '1password','proton'
+        title = '가족이 쓰던 비밀번호, 누구에게 남을까?'
+        label = '가족 공유 안내'
+        intro = '가족 요금제에서 빠진 뒤에도 보관함을 열 수 있을까요? 일곱 제품에서 공유를 끝내고 계정을 되찾는 절차를 살펴보세요.'
+        desc = '일곱 비밀번호 관리자의 공유 종료와 복구 방법을 확인합니다. 1Password 구성원 삭제와 Proton Pass 요금제 제외를 두 화면에서 따라 해 보세요.'
+        cards = ''.join(card(records[i],'share',records[i]['name']) for i in (a,b))
+        extra = '가족 구성원 계정을 삭제하는 경우와 요금제에서 제외하는 경우에는 공유 보관함에 미치는 영향이 다릅니다.'
+        links = (anchor(ROOT_LINK+'?story=plan','두 화면에서 실험하기','cta')+
+                 anchor(compare(a,b,'family','share'),'우리 집에서 쓰는 제품 고르기','cta'))
+        data = readout(measurements['family'], records.values())
+        scope = '일곱 제품과 관련된 표기'
+    if group == 'question' and key == 'family':
+        links += anchor(ROOT_LINK+'?story=plan', '두 화면에서 실험하기', 'cta')
+    if group == 'product' and key in {'1password', 'proton', 'google'}:
+        story = 'copy' if key == 'google' else 'plan'
+        scenario = 'Google 사본 실험' if story == 'copy' else '가족 요금제 실험'
+        links += anchor(ROOT_LINK+'?story='+story, scenario, 'cta')
+    others = ''.join(anchor('../../product/'+i+'/index.html', p['name']) for i,p in records.items() if i!=key)
+    topics = ''.join(anchor('../../question/'+k+'/index.html', row[0]) for k,row in TOPIC.items() if k!=key)
+    guide = (f'<nav aria-label="제품과 질문 바로 가기"><h2>{"다른 제품" if group == "product" else "제품별 안내"}</h2>'
+             f'<div class="links">{others}</div>'
+             f'<h2 style="margin-top:18px">{"다른 질문" if group == "question" else "질문별 안내"}</h2>'
+             f'<div class="links">{topics}</div></nav>')
+    trail = [('키사이',BASE)]
+    if group != 'category':
+        trail.append(('가족 공유 안내', BASE+'category/family/'))
+    trail.append((title,canonical))
     crumbs = {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
-        {'@type':'ListItem','position':1,'name':'키사이','item':BASE},
-        {'@type':'ListItem','position':2,'name':title,'item':canonical}]}
+        {'@type':'ListItem','position':pos,'name':name,'item':url} for pos,(name,url) in enumerate(trail,1)]}
     structured = json.dumps(crumbs,ensure_ascii=False).replace('<',r'\u003c')
+    menu = anchor(OVERVIEW, '가족 공유 안내') if group != 'category' else anchor(COMPARE,'두 제품 비교')
     return f'''<!doctype html><html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(title)} | 키사이</title><meta name="description" content="{h(desc)}">
@@ -181,49 +259,54 @@ def render(group, key, records, measurements):
 <meta property="og:type" content="article"><meta property="og:site_name" content="키사이">
 <meta property="og:locale" content="ko_KR"><meta property="og:title" content="{h(title)} | 키사이">
 <meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{BASE}og.png"><meta property="og:image:alt" content="{TITLE}">
+<meta property="og:image" content="{image}"><meta property="og:image:alt" content="{h(title)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}og.png">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">
 <script type="application/ld+json">{structured}</script>
 <style>{STYLE}</style></head><body>
-<header><div>{anchor(BASE,'키사이')}{anchor(BASE,'비교 화면으로 돌아가기')}</div></header>
+<header><div>{anchor(ROOT_LINK,'키사이')}{menu}</div></header>
 <main><article><p class="kicker">{h(label)}</p><h1>{h(title)}</h1><p class="intro">{h(intro)}</p>
-<div class="cards">{cards}</div><section class="box"><h2>가족과 확인할 점</h2><p>{extra}</p>
-<p class="source">질문 출처: {source}<br>{status}</p></section>
-<h2>{h(records[a]['name'])} · {h(records[b]['name'])}</h2><div class="links">{links}</div>
+{guide if group == 'category' else ''}
+<div class="cards">{cards}</div><section class="summary"><h2>{h(records[a]['name'])} · {h(records[b]['name'])}</h2>
+<p>{h(extra)}</p><div class="links" style="margin-top:14px">{links}</div></section>
+<section class="box"><h2>{h(scope)}</h2><p>한 답변에서 같은 이름은 한 번만 셌습니다. 여러 이름이 함께 나올 수 있어 표기별 횟수를 더하지 않습니다. 언급 횟수로 보안 수준을 판단할 수 없습니다.</p>
+{data}<p class="source">{anchor(CATEGORY, 'GenRank.com 비밀번호 관리자 카테고리')} · {anchor(COMPARE,'모든 표기 확인')}</p></section>
 <p class="source">공유할 페이지 주소{anchor(canonical,canonical,'url')}</p></article>
-<nav aria-label="다른 도움말"><h2>다른 제품 살펴보기</h2><div class="links">{others}</div>
-<h2 style="margin-top:18px">다른 질문 살펴보기</h2><div class="links">{topics}</div></nav></main>
-<footer>{anchor(BASE,'키사이에서 내 상황에 맞게 비교하기')}<p>공식 도움말 확인일 2026.12.26 · 요금제와 기기에 따라 절차가 다릅니다.
-OpenAI ChatGPT와 Codex가 자료 조사, 요약과 구현을 주도했습니다.</p></footer></body></html>'''
+{guide if group != 'category' else ''}</main>
+<footer>{anchor(ROOT_LINK,'가족 공유 실험 열기')} · {anchor(COMPARE,'두 제품 비교하기')}<p>공식 도움말 확인일 2026.12.26 · 요금제와 기기에 따라 절차가 다릅니다.</p>
+<details><summary>제작 정보</summary><p>OpenAI ChatGPT와 Codex가 자료 조사, 요약과 구현을 주도했습니다.</p></details></footer></body></html>'''
 
 
 def generate(root=ROOT):
     dist = root / 'dist'
-    index = (dist/'index.html').read_text(encoding='utf8')
-    measurements = read_index(index)
+    measurements = read_measurements(root)
     records = {p['id']:p for p in json.loads((root/'evidence.json').read_text('utf8'))}
     if set(records) != set(PAIR):
         raise ValueError('Update the product list')
-    files, paths = {}, [BASE]
-    for group, entries in [('product', records), ('question', TOPIC)]:
+    files, paths = {}, [BASE, BASE+'compare/']
+    for group, entries in [('product', records), ('question', TOPIC), ('category', ['family'])]:
         for key in entries:
             url = f'{group}/{key}/'
             rendered = render(group, key, records, measurements)
             if re.search(r'grk_|[\w.+-]+@[\w-]+\.\w+|[a-z]:[\\/]users[\\/]|(?:\+82[ .-]?|0)10[ .-]?\d{4}[ .-]?\d{4}',rendered,re.I):
                 raise ValueError('Review public text')
             files[url+'index.html'] = rendered.encode('utf8')
+            files[url+'og.png'] = preview(group, key, records)
             paths.append(BASE+url)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += ''.join(f'  <url><loc>{h(url)}</loc></url>\n' for url in paths)+'</urlset>\n'
     files['sitemap.xml'] = sitemap.encode()
     files['robots.txt'] = ('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n').encode()
-    files['og.png'] = make_og()
+    files['og.png'] = make_og('동생이 독립하면', '열쇠도 사라질까?', '가족 공유 실험실',
+                              '두 화면으로 살펴보는 가족 요금제와 보관함 권한의 차이')
+    files['compare-og.png'] = make_og('우리 집에서 쓰는', '두 앱을 골라 보세요.', '비밀번호 관리자 비교',
+                                      '공유 종료와 계정 복구를 제품별 공식 도움말로 확인하세요.', '#ffcd96')
     for name, data in files.items():
         dest = dist / name
         dest.parent.mkdir(exist_ok=True, parents=True)
         dest.write_bytes(data)
-    print('Built 7 product pages, 3 question pages, sitemap, robots and PNG share card.')
+    print('Built 7 product pages, 3 questions, family overview, sitemap, robots and 13 unique previews.')
 
 
 if __name__ == '__main__':
