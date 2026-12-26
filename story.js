@@ -10,14 +10,14 @@ const initialStory=Object.hasOwn(pairs,params.get('story'))?params.get('story'):
 let story=initialStory;
 const details={
  copy:[
-  ['사본도 따라 사라질까요?','1Password에서는 가족 구성원 계정을 삭제합니다. Android용 Chrome에서 이미 사본을 받은 동생은 Google 가족 그룹을 떠납니다.','가족 계정 이용 중','사본을 받은 상태'],
+  ['사본도 따라 사라질까요?','1Password에서는 관리자가 구성원을 제거합니다. Android용 Chrome에서 이미 사본을 받은 동생은 Google 가족 그룹을 떠납니다.','가족 계정 이용 중','사본을 받은 상태'],
   ['사본은 따로 확인하세요.','1Password의 해당 가족 계정에서는 공유 항목을 더 열 수 없습니다. Chrome은 사본을 상대 계정에 저장합니다. 가족 그룹 탈퇴만으로 공유가 끝났다고 볼 수 없어요.','공유 항목 접근 종료','사본은 별개로 저장'],
-  ['원래 서비스에서 바꿨어요.','비밀번호를 바꿨다고 가정한 화면입니다. 이미 로그인한 기기와 다른 로그인 수단도 해당 서비스에서 확인하세요.','공유 항목 접근 종료','기존 기기도 따로 확인']
+  ['원래 서비스의 암호를 바꾼다면?','비밀번호를 바꿨다고 가정한 화면입니다. 이미 로그인한 기기와 다른 로그인 수단도 해당 서비스에서 확인하세요.','공유 항목 접근 종료','기존 기기도 따로 확인']
  ],
  plan:[
-  ['어느 쪽 문이 닫힐까요?','1Password에서는 동생의 가족 구성원 계정을 삭제하고, Proton Pass에서는 동생을 가족 요금제에서 뺍니다.','가족 계정 이용 중','가족 요금제 이용 중'],
-  ['한쪽은 아직 열려 있어요.','1Password의 공유 항목은 더 열 수 없습니다. Proton Pass는 무료 요금제로 바뀌어도 기존 공유 보관함을 열 수 있어요. 이 보관함에서 동생의 권한을 따로 거둬 볼까요?','가족 구성원 계정 삭제','무료 요금제로 전환'],
-  ['이제 두 문이 닫혔어요.','두 보관함의 접근이 끊겼습니다. 미리 복사한 비밀번호나 이미 로그인한 기기는 별도로 확인해야 합니다.','공유 항목 접근 종료','해당 보관함 권한 회수']
+  ['어느 쪽 문이 닫힐까요?','1Password에서는 관리자가 동생을 가족에서 제거하고, Proton Pass에서는 동생을 가족 요금제에서 뺍니다.','가족 계정 이용 중','가족 요금제 이용 중'],
+  ['한쪽은 아직 열려 있어요.','1Password의 공유 항목은 더 열 수 없습니다. Proton Pass는 무료 요금제로 바뀌어도 기존 공유 보관함을 열 수 있어요. 이 보관함에서 동생의 권한을 따로 거둬 볼까요?','가족 구성원 제거','무료 요금제로 전환'],
+  ['이제 두 문이 닫혔어요.','이번에 권한을 거둔 두 보관함의 접근이 끊겼습니다. 미리 복사한 비밀번호나 이미 로그인한 기기는 별도로 확인해야 합니다.','공유 항목 접근 종료','해당 보관함 권한 회수']
  ]
 };
 function stage(n,focus=true){
@@ -25,9 +25,9 @@ function stage(n,focus=true){
  document.body.dataset.stage=['start','left','revoked'][n];document.body.dataset.story=story;
  $('index').textContent='0'+(n+1)+' / 03';$('question').textContent=title;$('caption').textContent=caption;
  $('oneText').textContent=one;$('protonText').textContent=right;
- $('one').classList.toggle('lock',n>0);$('proton').classList.toggle('lock',n===2);
+ $('one').classList.toggle('lock',n>0);$('proton').classList.toggle('lock',n===2&&!c);
  $('oneState').textContent=n?'접근 끊김':'접근 가능';
- $('protonState').textContent=(c?['사본 저장','사본 확인 필요','비밀번호 변경']:['접근 가능','접근 유지','접근 끊김'])[n];
+ $('protonState').textContent=(c?['사본 저장','사본 확인 필요','암호 변경 가정']:['접근 가능','접근 유지','접근 끊김'])[n];
  $('protonState').nextElementSibling.textContent=c?'전송된 비밀번호':'가족 공유 보관함';
  $('rightName').textContent=c?'Google 비밀번호 관리자':'Proton Pass';
  $('revoke').firstChild.nodeValue=c?'해당 서비스의 암호 바꿔 보기':'보관함 권한도 회수해 보기';
@@ -70,11 +70,11 @@ function setStory(k){
  $('refsPlan').hidden=c;$('refsGoogle').hidden=!c;
  $('follow').textContent=c?'이미 보낸 사본 확인하기':'보관함마다 권한 확인하기';
  $('followCopy').textContent=c?'Android용 Chrome에서 가족에게 보낸 비밀번호는 수신자의 Google 계정에 저장됩니다. 공유를 끝내려면 해당 서비스의 비밀번호를 바꾸세요.':'Proton Pass에서 가족 요금제와 보관함 공유는 별도입니다. 각 보관함의 접근 관리에서 구성원을 확인하세요.';
- stage(0,false);answerDiagram();
+ stage(0,false);answerDiagram();update47();
 }
 $('leave').onclick=()=>stage(1);$('revoke').onclick=()=>stage(2);$('restart').onclick=()=>stage(0);
 for(const k of ['copy','plan'])$(k).onclick=()=>{if(story!==k)setStory(k)};
-setStory(initialStory);
+
 const day=(dt)=>[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
 let t=new Date();$('date').min=day(t);t.setDate(t.getDate()+7);$('date').value=day(t);$('date').max='9999-12-30';
 $('date').oninput=()=>{$('status').textContent=''};

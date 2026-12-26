@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="가족 요금제에서 나간 뒤에도 동생은 비밀번호 보관함을 열 수 있을까? 두 서비스의 공식 설명에 따라 직접 해 보는 모의 실험입니다.">
+<meta name="description" content="가족 그룹을 나가면 보낸 비밀번호도 사라질까요? 1Password, Chrome, Proton Pass의 차이를 살펴보고 역할별 정리표를 두 장 뽑아 보세요.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://keysayi.ssophiz.chatgpt.site/">
 <meta property="og:title" content="키사이 · 동생이 독립하면 같이 쓰던 비밀번호는?">
@@ -35,12 +35,13 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:12px;color
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .title{padding:22px 0 12px}.title h1{font-size:clamp(27px,4vw,44px)}.title p{margin-top:7px}.cases{display:flex;align-items:center;gap:7px;font-size:14px;margin:4px 0 17px}.cases button{padding:10px 16px;border:1px solid #87998e;border-radius:30px}.cases [aria-pressed=true]{background:#154439;color:white;border-color:#154439}.cases a{margin-left:auto}.controls{gap:11px;padding:22px 26px}.controls h2{font-size:23px}.desk{padding:17px 24px}.desk>.num{margin-bottom:12px}.why{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:29px 0 11px;scroll-margin-top:24px}.why h2,.directory h2{font-size:23px;margin:10px 0}.why p,.reason p,.directory p{font-size:15px;margin:10px 0}.why .fine{font-size:13px;color:#435b55}.board2{padding:15px 20px;border:1px solid #aabaa9;border-radius:14px}.board2 .fine{margin-bottom:0}.board2 label{font-size:13px}.board2 input{width:54%;height:26px;accent-color:var(--green)}.why .num{letter-spacing:0}.gridbar{display:flex;gap:4px;margin:7px 0;align-items:center}.gridbar span{font-size:12px;width:min(42%,142px);flex:none;overflow-wrap:anywhere;line-height:1.35}.gridbar i{height:15px;border-radius:3px;background:#dce1d8;flex:1}.gridbar i.y{background:#12684d}.gridbar i.z{background:#c1673c}.gridbar i.both{background:repeating-linear-gradient(135deg,#b94119 0 4px,#e88744 4px 6px)}#matrix{margin:11px 0}.reason{font-size:14px}.reason summary,.directory b{font-weight:750}.directory{padding:9px 0 19px;border-top:1px solid var(--line)}.directory div{display:flex;gap:6px 17px;flex-wrap:wrap;font-size:14px;margin:11px 0}.directory b{min-width:35px}footer details[open]{width:100%}footer p{margin-top:10px}.note p,.reason p{max-width:66ch}.board{align-items:stretch}.desk .phones{align-self:center}.num{line-height:1.45}#rightName{font-size:clamp(13px,1.7vw,17px)}@media(max-width:880px){.desk{padding:16px 14px}.controls{padding:15px}.side h3{min-height:46px;display:flex;align-items:center;justify-content:center}}@media(max-width:740px){.why{display:block}.board2{padding:12px;margin:14px 0}.cases{font-size:13px;margin:2px 0 13px;gap:5px}.cases button{padding:9px 11px}.cases a{font-size:12px}.side h3{min-height:38px;margin:0 0 4px}.desk{padding:12px}.desk>.num{margin-bottom:2px}.controls h2{font-size:20px}.controls{gap:9px}.directory p>a{display:block;margin-top:6px}.why h2,.directory h2{font-size:21px}.title{padding-top:16px}.title p{font-size:14px}.board2 .row{flex-wrap:wrap}.phoneTop{gap:6px}}@media(max-width:365px){.cases button{font-size:12px;padding:8px}.cases a{font-size:11px}.title h1{font-size:25px}.board2 input{width:48%}.side h3{font-size:13px}}
 
+__BOOTH_CSS__
 </style></head>
 <body data-stage="start">
 <div class="wrap">
 <header><div class="mark"><svg viewBox="0 0 40 36" width="36" aria-hidden="true"><path d="M12 10v18m0-5h5m-5 5h3M27 8v18m0-6h-4m4 6h-3" stroke="#162f2c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="12" cy="10" r="7" fill="#ffc998" stroke="#162f2c" stroke-width="3"/><circle cx="27" cy="8" r="6" fill="#95d5b3" stroke="#162f2c" stroke-width="3"/></svg>키사이</div><div class="strap"><a href="compare/index.html">일곱 제품 비교하기 ↗</a></div></header>
 <main>
-<div class="title"><h1>동생이 독립하면 같이 쓰던 비밀번호는?</h1><p>집 열쇠는 돌려받았습니다. 어제 나눈 비밀번호도 돌려받을 수 있을까요?</p></div>
+__BOOTH_HTML__
 <div class="cases" role="group" aria-label="동생과 나눈 방식 선택"><button type="button" id="copy">보낸 사본</button><button type="button" id="plan">가족 요금제</button><a href="#why" id="jump">두 앱을 고른 이유 ↓</a></div>
 <section class="board"  aria-label="가족 공유 종료 모의 실험">
 <div class="desk"><div class="num">동생의 화면 &nbsp; / &nbsp; 서비스별 가상 예시</div><div class="phones"><div class="side" id="one">
@@ -79,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:12px;color
 <div aria-live="polite" aria-atomic="true"><h2 id="question">어느 쪽 문이 닫힐까요?</h2></div>
 <p id="caption">1Password에서는 동생의 가족 구성원 계정을 삭제하고, Proton Pass에서는 동생을 가족 요금제에서 뺍니다.</p>
 <div class="actions">
-<button class="go" type="button" id="leave">가족에서 나간 뒤 보기<span aria-hidden="true">→</span></button>
+<button class="go" type="button" id="leave">변경 뒤 비교하기<span aria-hidden="true">→</span></button>
 <button class="go" type="button" id="revoke" hidden>보관함 권한도 회수해 보기<span aria-hidden="true">→</span></button>
 <div class="after" id="after" hidden><label for="date">공유 상태를 다시 확인할 날</label>
 <input type="date" id="date" required>
@@ -103,10 +104,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:12px;color
 </div>
 </section>
 <details class="reason"><summary>응답을 어떻게 셌나요?</summary><p id="pool"></p>
-<p>정상 응답 안에서 같은 이름이 여러 번 나와도 한 번만 셌습니다. 그래픽은 가능한 배치의 예시입니다. 원문이나 개별 답의 실제 구성을 저장하지 않았습니다. 함께 언급했다고 해서 같은 기능이나 보안 수준을 보장하지 않습니다.</p>
+<p>정상 응답 안에서 같은 이름이 여러 번 나와도 한 번만 셌습니다. 이 눈금은 가능한 배치의 예시입니다. 상단의 공개 답변 사례는 2026년 12월 20일 시작 주에 한해 별도 대조한 결과입니다. 답변 전문은 저장하지 않습니다. 주차가 바뀌면 출처 링크의 내용도 달라질 수 있습니다. 함께 언급했다고 해서 같은 기능이나 보안 수준을 보장하지 않습니다.</p>
 <p id="stale"></p><a href="compare/index.html#fileImport">다른 주차의 집계 파일로 비교하기 ↗</a></details>
 <section class="notes">
-<div class="note"><h3>독립하는 사람과 먼저 확인할 일</h3><p>1Password에서 가족 구성원 계정을 삭제하면 당사자에게 개인 항목을 이전할 시간이 30일 주어집니다. 30일이 지나면 옮기지 않은 비공유 개인 항목은 영구 삭제됩니다. 삭제 전에 이전 준비를 마쳤는지 확인하세요.</p><p><a href="https://support.1password.com/add-remove-family-members/" target="_blank" rel="noopener noreferrer">1Password 가족 구성원 계정 삭제 ↗</a></p></div>
+<div class="note"><h3>독립하는 사람과 먼저 확인할 일</h3><p>1Password에서 관리자가 가족 구성원을 제거하면 당사자에게 개인 항목을 이전할 시간이 30일 주어집니다. 30일이 지나면 옮기지 않은 비공유 개인 항목은 영구 삭제됩니다. 제거 전에 이전 준비를 마쳤는지 확인하세요.</p><p><a href="https://support.1password.com/add-remove-family-members/" target="_blank" rel="noopener noreferrer">1Password 가족 구성원 계정 삭제 ↗</a></p></div>
 <div class="note"><h3 id="follow">보관함마다 권한 확인하기</h3><p id="followCopy">Proton Pass에서 가족 요금제와 보관함 공유는 별도입니다. 보관함의 접근 관리에서 구성원을 확인하세요.</p>
 <p id="refsPlan"><a href="https://proton.me/support/pass-family-remove-user" target="_blank" rel="noopener noreferrer">Proton 요금제 변경 ↗</a> &nbsp;·&nbsp; <a href="https://proton.me/support/remove-access-shared-vault" target="_blank" rel="noopener noreferrer">보관함 권한 회수 ↗</a></p>
 <p id="refsGoogle"><a href="https://support.google.com/chrome/answer/95606?co=GENIE.Platform%3DAndroid&amp;hl=ko" target="_blank" rel="noopener noreferrer">Google Chrome에서 비밀번호 공유 ↗</a></p>

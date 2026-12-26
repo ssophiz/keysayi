@@ -23,6 +23,8 @@ def render(data,encode):
         raise ValueError('가족용 질문 주소가 달라졌습니다.')
     obj=(ROOT/'story.template.html').read_text('utf8')
     code=(ROOT/'story.js').read_text('utf8')
+    obj=obj.replace('__BOOTH_CSS__',(ROOT/'booth.css').read_text('utf8')).replace('__BOOTH_HTML__',(ROOT/'booth.html').read_text('utf8'))
+    code += '\n'+(ROOT/'booth.js').read_text('utf8')+'\nsetStory(initialStory);'
     answers={x:q['counts'].get(x,0) for names in CASES.values() for x in names}
     sample={**q,'counts':answers}
     which=choose(q)
