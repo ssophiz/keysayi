@@ -26,7 +26,7 @@ const expected=(name1,name2,k)=>{
  try{
  const p=await b.newPage({offline:true,acceptDownloads:true,locale:'ko-KR',reducedMotion:'reduce'});p.setDefaultTimeout(5000);
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!/^(file|blob|data):/.test(r.url()))errors.push('network')});
- const url=pathToFileURL(path.resolve(root,'dist/index.html')).href,compare=new URL('compare/index.html',url).href;
+ const url=pathToFileURL(path.resolve(root,'dist/tickets.html')).href,compare=new URL('compare/index.html',url).href;
  const click=async x=>p.locator(x).click();
  await p.goto(url);await click('#plan');await click('#review');
  assert.deepEqual(await p.locator('.box .tag').allTextContents(),['1Password Family · 2/5건 언급','Proton Pass Family · 2/5건 언급']);

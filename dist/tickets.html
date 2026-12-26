@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="가족 그룹을 나가면 보낸 비밀번호도 사라질까요? 1Password, Chrome, Proton Pass의 차이를 살펴보고 역할별 정리표를 두 장 뽑아 보세요.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://keysayi.ssophiz.chatgpt.site/tickets.html">
+<meta property="og:title" content="키사이 · 동생이 독립하면 같이 쓰던 비밀번호는?">
+<meta property="og:description" content="같이 쓰던 보관함과 이미 보낸 사본은 어떻게 다를까요? 동생의 가상 화면 두 대로 확인해 보세요.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://keysayi.ssophiz.chatgpt.site/">
+<meta property="og:image" content="https://keysayi.ssophiz.chatgpt.site/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<title>동생이 독립하면 같이 쓰던 비밀번호는? · 키사이</title>
+<style>
+*{box-sizing:border-box}html{background:#f6f5ee;color:#162f2c;font:16px/1.55 "Pretendard","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+body{margin:0;--ink:#162f2c;--green:#006147;--paper:#fffef9;--warm:#ae3516;--line:#bac4b9}svg{display:block;max-width:100%}a{color:var(--green);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--warm)}
+button,summary,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:0;background:transparent;font-weight:750;letter-spacing:-.03em}button:hover{filter:brightness(.92)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #ae3516;outline-offset:4px}
+[hidden]{display:none!important}.wrap{max-width:1100px;margin:auto;padding:0 36px}header,footer,.row,.mark,.phoneTop,.smallTools,.prediction{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:23px 0 17px;border-bottom:1.5px solid var(--ink)}.mark{font-size:24px;font-weight:900;letter-spacing:-1.9px;gap:8px}.strap{font-size:13px;letter-spacing:-.3px;color:#465952}.num{font:700 12px/1.3 Consolas,monospace;letter-spacing:.06em;color:#496158}.title{padding:28px 0 26px}.title p{margin:11px 0 0;color:#425651;font-size:16px;letter-spacing:-.4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.3vw,49px);line-height:1.25;letter-spacing:-.072em}h2{font-size:25px;letter-spacing:-.05em;line-height:1.35}h3{font-size:17px;letter-spacing:-.04em}
+.board{display:grid;grid-template-columns:1.52fr 1fr;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:0 4px 0 #152f2c13}
+.desk{display:flex;flex-direction:column;justify-content:center;padding:24px 28px;background:radial-gradient(#b7c2b1 .76px,transparent 1px) 1px 1px/13px 13px,#e3e9dc;border-right:1.5px solid var(--ink)}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;max-width:506px;margin:0 auto;width:100%}
+.side{text-align:center;min-width:0}.side h3{margin-bottom:10px}.case{border:2px solid #1e3933;border-radius:25px;padding:7px;background:#fdfdf7;box-shadow:3px 4px 0 #1e3933;max-width:213px;margin:auto}
+.screen{background:#ebf5e9;border-radius:17px;border:1px solid #b4c7b8;padding:9px 10px 15px;transition:background .28s}.phoneTop{margin:1px 2px 9px;font-size:11px;line-height:1;font-weight:650;gap:3px}.camera{height:6px;width:21%;background:#172e2c;border-radius:8px}.battery{border:1px solid;border-radius:2px;width:16px;height:8px;box-shadow:inset 0 0 0 1px #fff;background:#214b3e}.symbol{width:114px;margin:2px auto 0}.state{font-size:20px;letter-spacing:-1px;font-weight:900;color:#07543e;display:block}.door{transform-origin:32px 57px;transition:transform .3s ease}.lock .screen{background:#edece5}.lock .door{transform:scaleX(1.96)}.lock .key{opacity:0}.lock .state{color:#3c4643}.key{transition:opacity .25s}
+[data-stage=left] #proton .screen{background:#ffebd9;border-color:#d9b198}[data-stage=left] #protonState{color:#a03917}.state+span{display:block;font-size:12px;color:#4b5a50;letter-spacing:-.4px}.what{margin:15px 0 0;font-size:14px;line-height:1.5;font-weight:700;letter-spacing:-.04em}.desk>.num{margin:0 0 16px;color:#264f40}
+.controls{display:flex;flex-direction:column;padding:28px 30px;justify-content:center;gap:17px}.controls p,.note p{font-size:15px;line-height:1.7;color:#41534e;letter-spacing:-.3px}.step{background:#eeeae1;border-radius:5px;height:5px;overflow:hidden;display:flex;gap:4px}.step i{width:33.34%}.step i:first-child,body:not([data-stage=start]) i:nth-child(2),body[data-stage=revoked] i:nth-child(3){background:#187159}.actions{display:grid;gap:9px}.go{display:flex;text-align:left;align-items:center;justify-content:space-between;width:100%;gap:5px;background:var(--ink);color:white;border-radius:11px;line-height:1.4;min-height:54px;padding:13px 17px}.go span{font-size:19px;color:#c9eba5}
+#restart{padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-size:14px}small{font-size:12px;color:#4b625a;line-height:1.55}.smallTools{justify-content:flex-start;flex-wrap:wrap}input[type=date]{width:100%;border:1px solid var(--line);border-radius:7px;min-height:44px;padding:7px;background:white}.after label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}.after small{display:block;margin-top:8px}.after .go{margin-top:8px}#status{display:block;font-size:13px;font-weight:700;color:var(--green)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:28px 0}.note{border-top:1px solid var(--ink);padding-top:15px}.note p{margin-top:10px;font-size:14px}.note p a{white-space:normal}.note summary{font-size:14px;margin-top:10px;color:var(--green);font-weight:bold}.note strong{font-weight:800}#sourceCalc{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:18px 0 32px;font-size:12px;color:#52635a;flex-wrap:wrap}footer a{color:inherit}.strike{color:var(--warm)}
+@media(max-width:880px){.wrap{padding:0 18px}.desk{padding:20px 16px}.controls{padding:20px}.phones{gap:15px}.board{grid-template-columns:1.4fr 1fr}.side h3{font-size:15px}.symbol{width:92px}.what{font-size:13px}}
+@media(max-width:740px){.wrap{max-width:570px}.board,.notes{display:block}.desk{border-right:0;border-bottom:1px solid var(--ink);padding:15px 16px 14px}.desk>.num{margin:0 0 11px}.side h3{font-size:14px;margin:0 0 7px}.case{max-width:170px;border-radius:19px;padding:5px}.screen{padding:5px 5px 10px;border-radius:13px}.phoneTop{margin:2px 3px 0;font-size:9px}.symbol{width:80px}.state{font-size:17px}.state+span{font-size:11px}.what{margin-top:10px;line-height:1.4;font-size:12px}.title{padding:21px 0 17px}.title p,.controls p{font-size:14px;line-height:1.55;margin-top:8px}.controls{gap:10px;padding:16px 18px}.controls p{margin-top:0}.controls h2{font-size:21px}.step{height:4px}.go{min-height:49px;font-size:15px}header{padding:14px 0 10px}.strap{font-size:12px}.mark{font-size:21px}.note{margin-top:20px}.notes{margin:20px 0}.note p{font-size:14px}.row{gap:6px}}
+@media(max-width:380px){.wrap{padding:0 11px}.desk{padding:13px 10px}.phones{gap:11px}.state{font-size:15px}.side h3{font-size:13px}.title h1{font-size:26px}.strap{font-size:11px}.controls{padding:13px}.what{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.title{padding:22px 0 12px}.title h1{font-size:clamp(27px,4vw,44px)}.title p{margin-top:7px}.cases{display:flex;align-items:center;gap:7px;font-size:14px;margin:4px 0 17px}.cases button{padding:10px 16px;border:1px solid #87998e;border-radius:30px}.cases [aria-pressed=true]{background:#154439;color:white;border-color:#154439}.cases a{margin-left:auto}.controls{gap:11px;padding:22px 26px}.controls h2{font-size:23px}.desk{padding:17px 24px}.desk>.num{margin-bottom:12px}.why{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:29px 0 11px;scroll-margin-top:24px}.why h2,.directory h2{font-size:23px;margin:10px 0}.why p,.reason p,.directory p{font-size:15px;margin:10px 0}.why .fine{font-size:13px;color:#435b55}.board2{padding:15px 20px;border:1px solid #aabaa9;border-radius:14px}.board2 .fine{margin-bottom:0}.board2 label{font-size:13px}.board2 input{width:54%;height:26px;accent-color:var(--green)}.why .num{letter-spacing:0}.gridbar{display:flex;gap:4px;margin:7px 0;align-items:center}.gridbar span{font-size:12px;width:min(42%,142px);flex:none;overflow-wrap:anywhere;line-height:1.35}.gridbar i{height:15px;border-radius:3px;background:#dce1d8;flex:1}.gridbar i.y{background:#12684d}.gridbar i.z{background:#c1673c}.gridbar i.both{background:repeating-linear-gradient(135deg,#b94119 0 4px,#e88744 4px 6px)}#matrix{margin:11px 0}.reason{font-size:14px}.reason summary,.directory b{font-weight:750}.directory{padding:9px 0 19px;border-top:1px solid var(--line)}.directory div{display:flex;gap:6px 17px;flex-wrap:wrap;font-size:14px;margin:11px 0}.directory b{min-width:35px}footer details[open]{width:100%}footer p{margin-top:10px}.note p,.reason p{max-width:66ch}.board{align-items:stretch}.desk .phones{align-self:center}.num{line-height:1.45}#rightName{font-size:clamp(13px,1.7vw,17px)}@media(max-width:880px){.desk{padding:16px 14px}.controls{padding:15px}.side h3{min-height:46px;display:flex;align-items:center;justify-content:center}}@media(max-width:740px){.why{display:block}.board2{padding:12px;margin:14px 0}.cases{font-size:13px;margin:2px 0 13px;gap:5px}.cases button{padding:9px 11px}.cases a{font-size:12px}.side h3{min-height:38px;margin:0 0 4px}.desk{padding:12px}.desk>.num{margin-bottom:2px}.controls h2{font-size:20px}.controls{gap:9px}.directory p>a{display:block;margin-top:6px}.why h2,.directory h2{font-size:21px}.title{padding-top:16px}.title p{font-size:14px}.board2 .row{flex-wrap:wrap}.phoneTop{gap:6px}}@media(max-width:365px){.cases button{font-size:12px;padding:8px}.cases a{font-size:11px}.title h1{font-size:25px}.board2 input{width:48%}.side h3{font-size:13px}}
+
+#booth{display:grid;grid-template-columns:1fr 1.02fr;align-items:start;gap:30px;padding:24px 0 35px}
+.machine{border-radius:27px;padding:21px 25px 0;border:1px solid #344b46;box-shadow:inset 0 3px #fff9,inset 0 -6px #8b9c8f,0 6px 0 #183b33,0 16px 20px -15px #012b23aa;background:linear-gradient(123deg,#ecead9,#d6dacd 45%,#bec8bd)}
+.bezel,.panel47,.base47,.date47,.kicker47,.stubHead,.stubFoot,.tight47{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bezel{margin:0 3px 16px;font-size:12px;color:#40534a;font-weight:bold}.bezel b,.base47 span,.stubHead samp,.stubFoot output{font:800 13px/1.3 Consolas,monospace;letter-spacing:.07em}.bezel i{display:inline-block;width:9px;height:9px;border-radius:10px;vertical-align:middle;background:#eb7e41;box-shadow:inset 0 0 0 2px #8e5121,0 0 5px #ef782e99;margin-right:4px}.vents{width:47px;height:14px;background:repeating-linear-gradient(90deg,#405346 0,#405346 3px,#f4f5ef 3px,#f4f5ef 4px,transparent 4px,transparent 7px)}
+.screen47{overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 20% 0%,#214e42,#0c342d);color:#faf7e7;border:5px solid #293b34;box-shadow:inset 0 3px 10px #03191477,0 2px 1px #fff8;padding:20px 22px}.screen47 h1{font-size:clamp(30px,3.3vw,40px);margin:14px 0 10px}
+.date47,.kicker47,.stubHead{font:700 13px/1.5 Consolas,"Malgun Gothic",monospace;letter-spacing:.02em;color:#b7e6cf}#line47{font-size:15px;line-height:1.57;color:#e2ebe0;min-height:49px;letter-spacing:-.025em}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.picks button{border:1px solid #84ab98;border-radius:11px;min-height:62px;padding:8px 6px}.picks [aria-pressed=true]{background:#b2f3cc;border-color:#b2f3cc;color:#062d24}.picks small{display:block;color:inherit;font-weight:400;margin-top:2px;font-size:12px}.picks [aria-pressed=true] span:before{content:'✓ ';font-weight:900}.picks button:focus-visible,#issue:focus-visible{outline:3px solid #fb9238;outline-offset:4px}
+.panel47{margin:17px auto 20px;gap:13px;justify-content:space-between}.token47{display:grid;place-items:center;width:26%;border-radius:95px;box-shadow:inset 1px 3px 6px #051e1b90,0 2px 1px #fff9;background:linear-gradient(110deg,#26453b,#547061);overflow:hidden}.token47 svg{transform:rotate(-7deg);filter:drop-shadow(0 3px 1px #0b1e18ab);transition:transform .3s}.token47:has(+ button:hover) svg{transform:rotate(-15deg) translateY(-2px)}#issue{flex:1;text-align:left;border:1px solid #763416;border-radius:16px;box-shadow:0 4px #883612,0 7px #49321e2a,inset 0 2px #ffc6a0;min-height:61px;font-size:18px;background:linear-gradient(#ffa86f,#ff874c);color:#321e0e;padding:6px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px}#issue:active{transform:translateY(3px);box-shadow:0 2px #823410}.slot47{height:13px;margin:0 auto;width:95%;border-radius:10px;background:#0e2720;box-shadow:0 -2px #718579,0 2px #f2f2ea,inset 0 4px #051510}.base47{margin:13px 7px 21px;font-size:13px;font-weight:bold}.base47 span{color:#3c5549;font:500 12px/1.4 "Malgun Gothic",sans-serif}
+.dock47{align-self:stretch;display:flex;flex-direction:column;justify-content:center;scroll-margin:20px;min-width:0}.clue47{padding:22px 10px}.clue47 h2{font-size:clamp(25px,2.65vw,32px);margin:18px 0 20px;line-height:1.28}.kicker47{color:#486359;border-bottom:1px solid var(--line);padding-bottom:14px}
+.tag47{padding:13px 15px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;background:#fdfbf3;border:1px solid #9cae9d;border-radius:10px;margin-bottom:9px;font-size:15px;letter-spacing:-.02em}.tag47 strong{overflow-wrap:anywhere}.tag47 span{font:bold 13px Consolas,monospace;color:#155444}.bar47{height:8px;grid-column:1/3;display:flex;gap:4px}.bar47 i{flex:1;background:#e1e8de;border-radius:3px}.bar47 i.on{background:#16664f}.tag47+ .tag47 i.on{background:#c86b2b}#cite47{font-weight:700;margin:15px 0 7px;font-size:15px}#bound47,.foot47{font-size:13px;color:#405f56;display:block}.foot47{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}.foot47 a{font-weight:750}.foot47 span{display:block;font-size:12px;margin-top:3px}
+#paper47{animation:slip47 .38s ease-out;transform-origin:center top;position:relative;background:#fffef7;border:1px solid #b5bcb0;border-radius:4px;padding:16px 21px 19px;box-shadow:0 9px 22px -13px #20372b80;scroll-margin:13px}#paper47:before,#paper47:after{content:'';position:absolute;left:0;right:0;background:linear-gradient(135deg,#fffef7 5px,transparent 0) 0 0/12px 8px repeat-x,linear-gradient(225deg,#fffef7 5px,transparent 0) 0 0/12px 8px repeat-x;height:7px;bottom:-7px}#paper47:before{top:-7px;transform:rotate(180deg)}
+@keyframes slip47{0%{transform:translateY(-12px);clip-path:inset(0% 0% 64% 0%)}100%{transform:translateY(0);clip-path:inset(-5% -10% -10% -10%)}}
+.stubHead,.stubHead samp{color:#34594b;font-size:12px}.stubHead button,.stubFoot button,.tight47 button{font-size:13px;min-height:40px;border-bottom:1px solid #adc1b5;color:#07573e;padding:5px 2px}#t47{font-size:23px;margin:6px 0;outline:none}#scope47{font-size:14px;letter-spacing:-.02em;margin-bottom:15px}.strip47{position:relative;border-top:1.5px dashed #92a599;padding:5px 0 13px}.tight47 h3{font-size:17px}.tight47 h3 b{color:#b0441d;font-family:Consolas,monospace;font-size:14px;letter-spacing:.05em;margin-right:8px}.strip47 label{font-size:14px;display:flex;align-items:flex-start;gap:10px;padding:6px 0;cursor:pointer;letter-spacing:-.03em}.strip47 input{width:18px;height:18px;margin:2px 0;flex:none;accent-color:var(--green)}.strip47 input:checked+span{color:#46645b;text-decoration:line-through}.stubFoot{border-top:1.5px solid var(--ink);padding-top:8px}.stubFoot button{padding:5px 15px;color:white;background:#145642;border-radius:8px}#paper47>small{display:block;margin-top:10px}#sim47{padding:21px 0 14px;border-top:1px solid #789384;scroll-margin:12px}#sim47 p{font-size:15px;margin-top:4px;color:#415d54}
+@media(max-width:880px){#booth{gap:18px}.machine{padding:18px 16px 0}.screen47{padding:14px 15px}.clue47{padding:8px 2px}.screen47 h1{font-size:31px}.panel47{margin:12px auto 16px}#issue{font-size:16px;padding:8px 12px}.picks button{font-size:15px}.base47{margin:13px 3px 18px;font-size:12px}.base47 span{font-size:11px}.tag47{padding:10px}#paper47{padding:12px 14px 15px}.date47,.kicker47{font-size:12px}}
+@media(max-width:720px){#booth{grid-template-columns:1fr;padding:15px 0 22px;gap:26px}.wrap{max-width:580px}.machine{max-width:470px;width:100%;margin:auto}.bezel{margin-bottom:11px}header{padding:12px 1px}.mark{font-size:22px}.screen47 h1{font-size:clamp(27px,7.4vw,36px)}.token47 svg{height:60px}#issue{min-height:52px}.clue47 h2{font-size:24px;margin:14px 0}.clue47 br{display:none}.dock47{justify-content:flex-start}.clue47{padding:6px 4px}#line47{min-height:0;font-size:14px}.panel47{margin:15px 0 18px}.base47 span{font-size:11px}.picks{margin-top:12px}.screen47{padding:16px 15px}.strap{font-size:12px}}
+@media(max-width:380px){.machine{padding:14px 12px 0}.screen47{padding:12px 11px}.screen47 h1{font-size:26px}.picks small{font-size:11px}.tag47{font-size:14px}.kicker47,.date47{font-size:11px}.stubHead samp{letter-spacing:0}.panel47{gap:9px}.base47{font-size:11px}.picks button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#paper47{animation:none}.token47 svg{transition:none}}
+@media print{body,html{background:#fff}.wrap{max-width:none}body:has(#paper47:not([hidden])) :is(header,footer,.machine,#sim47,.cases,.board,.notes,.reason,.why,.directory,.stubHead button,.stubFoot,#paper47>small,.tight47 button){display:none!important}#booth{display:block}.strip47{padding:20px 0}.strip47 label{font-size:16px!important}.strip47 input{display:none}.strip47 label:before{content:'□'}.strip47 input+span{text-decoration:none!important;color:#111!important}#paper47{box-shadow:none;border:0;padding:0}#paper47:after,#paper47:before{display:none}}
+
+@media(max-width:350px){#issue{font-size:14px;padding:5px 9px}}
+
+</style></head>
+<body data-stage="start">
+<div class="wrap">
+<header><div class="mark"><svg viewBox="0 0 40 36" width="36" aria-hidden="true"><path d="M12 10v18m0-5h5m-5 5h3M27 8v18m0-6h-4m4 6h-3" stroke="#162f2c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="12" cy="10" r="7" fill="#ffc998" stroke="#162f2c" stroke-width="3"/><circle cx="27" cy="8" r="6" fill="#95d5b3" stroke="#162f2c" stroke-width="3"/></svg>키사이</div><div class="strap"><a href="compare/index.html">일곱 제품 비교하기 ↗</a></div></header>
+<main><a href="index.html" style="display:inline-block;margin:8px 0">← 열쇠 반납실로</a>
+<section id="booth" aria-label="이사하는 날 가족 공유 정리표">
+<div class="machine">
+<div class="bezel"><b>KEYSAYI</b><span><i></i> 모의 발권기</span><span class="vents" aria-hidden="true"></span></div>
+<div class="screen47">
+<div class="date47"><span id="kind47"></span><span id="code47"></span></div>
+<h1>집 열쇠는 돌려받았다.<br>비밀번호는?</h1>
+<p id="line47"></p>
+<div class="picks" role="group" aria-label="공유 방식 선택">
+<button id="chipCopy" type="button"><span>보낸 사본</span><small>Android · Chrome</small></button>
+<button id="chipPlan" type="button"><span>가족 요금제</span><small>Proton Pass</small></button>
+</div>
+</div>
+<div class="panel47"><div class="token47" aria-hidden="true"><svg width="100" height="76" viewBox="0 0 100 76"><defs><linearGradient id="brass"><stop stop-color="#d58522"/><stop offset=".4" stop-color="#ffe29f"/><stop offset=".72" stop-color="#ffbd4c"/><stop offset="1" stop-color="#de8a27"/></linearGradient></defs><g transform="translate(11,6) rotate(29 42 30)" fill="url(#brass)" stroke="#75401b" stroke-width="1.3"><path d="M20 26H76L83 32L77 39L70 36L66 40L60 36L56 39H20Z"/><path d="M23 29H73" stroke="#b3731b" stroke-width="2"/><circle cx="23" cy="32" r="17"/><circle cx="17" cy="32" r="5" fill="#435454"/><path d="M25 22L35 32L25 42Z" fill="#f6af4b"/></g><ellipse cx="17" cy="24" rx="12" ry="14" fill="none" stroke="#555958" stroke-width="3"/><path d="M11 11 Q32 5 28 28" fill="none" stroke="#dddcd4" stroke-width="2"/></svg></div>
+<button id="issue" type="button"><span id="verb47">둘이 나눌 정리표 뽑기</span><span aria-hidden="true">↓</span></button></div>
+<div class="slot47" aria-hidden="true"></div>
+<div class="base47"><a href="#sim47" id="testJump">두 휴대폰에서 직접 비교하기 ↓</a><span>가상 상황 전용</span></div>
+</div>
+<div class="dock47" id="dock47">
+<div class="clue47" id="clue47">
+<div class="kicker47"><span>가족용 비밀번호 관리자</span><span id="stamp47"></span></div>
+<h2 id="clueTitle">같은 답에 나온 두 앱,<br>공유도 똑같이 끝날까?</h2>
+<div class="ribbon47" id="ribbon47"></div>
+<p id="cite47"></p>
+<small id="bound47"></small>
+<p class="foot47"><a target="_blank" rel="noopener noreferrer" id="origin47" href="https://www.genrank.com/ko-kr/q/password-managers-families-ko">출처 GenRank.com · 가족용 질문 ↗</a><span>제품 기능은 아래 제조사 도움말로 확인했습니다.</span></p>
+</div>
+<section id="paper47" hidden aria-labelledby="t47"><div class="stubHead"><samp id="serial47"></samp><button id="cancel47" type="button">표 접기 ↑</button></div><h2 id="t47" tabindex="-1"></h2>
+<p id="scope47"></p>
+<div id="passes47"></div>
+<div class="stubFoot"><output id="checked47"></output><button type="button" id="print47">두 장 인쇄</button></div>
+<small>체크는 이 화면에만 남아요. 저장한 문서에는 제품명과 안내, 근거 링크가 담깁니다.</small>
+</section>
+</div></section>
+<div id="sim47"><h2>동생의 화면에 무엇이 남을까?</h2><p>실제 계정이나 비밀번호를 입력하지 않고 공유 상태를 바꿔 봅니다.</p></div>
+
+<div class="cases" role="group" aria-label="동생과 나눈 방식 선택"><button type="button" id="copy">보낸 사본</button><button type="button" id="plan">가족 요금제</button><a href="#why" id="jump">두 앱을 고른 이유 ↓</a></div>
+<section class="board"  aria-label="가족 공유 종료 모의 실험">
+<div class="desk"><div class="num">동생의 화면 &nbsp; / &nbsp; 서비스별 가상 예시</div><div class="phones"><div class="side" id="one">
+<h3>1Password</h3>
+<div class="case"><div class="screen">
+<div class="phoneTop" aria-hidden="true"><b>09:41</b><span class="camera"></span><span class="battery"></span></div>
+<svg class="symbol" viewBox="0 0 142 120" aria-hidden="true">
+<g stroke="#163b34" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 35V25Q42 20 47 20H108Q115 20 115 26V94Q115 100 109 100H42Z" fill="#639b89"/>
+<rect x="30" y="20" rx="6" width="76" height="80" fill="#a2d2af"/><rect x="38" y="28" width="60" height="64" fill="#194139"/>
+<g class="key" stroke="#1e3f34"><path d="M71 54a12 12 0 1 1 14 16l-12 12-5-1-1-6 4-1 1-5 4-2A12 12 0 0 1 71 54Z" fill="#ffd366"/><circle cx="85" cy="57" r="3.5" fill="#173f36"/></g>
+<g class="door"><rect x="30" y="20" width="39" height="80" rx="4" fill="#fdf9e7"/><path d="M35 35h5v9h-5m0 32h5v9h-5"/><ellipse cx="53" cy="60" rx="9" ry="14" fill="#ffbc79"/><path d="M53 52v7l5 4"/></g>
+<path d="M21 103H122M30 12l-6-5m-6 17-8-2m106-9 6-5m0 16 8-2" fill="none"/>
+</g></svg>
+<b id="oneState" class="state">접근 가능</b><span>가족 공유 보관함</span>
+</div></div>
+<p class="what" id="oneText">가족 계정 이용 중</p></div>
+<div class="side" id="proton">
+<h3 id="rightName">Google 비밀번호 관리자</h3>
+<div class="case"><div class="screen">
+<div class="phoneTop" aria-hidden="true"><b>09:41</b><span class="camera"></span><span class="battery"></span></div>
+<svg class="symbol" viewBox="0 0 142 120" aria-hidden="true">
+<g stroke="#163b34" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 35V25Q42 20 47 20H108Q115 20 115 26V94Q115 100 109 100H42Z" fill="#639b89"/>
+<rect x="30" y="20" rx="6" width="76" height="80" fill="#a2d2af"/><rect x="38" y="28" width="60" height="64" fill="#194139"/>
+<g class="key" stroke="#1e3f34"><path d="M71 54a12 12 0 1 1 14 16l-12 12-5-1-1-6 4-1 1-5 4-2A12 12 0 0 1 71 54Z" fill="#ffd366"/><circle cx="85" cy="57" r="3.5" fill="#173f36"/></g>
+<g class="door"><rect x="30" y="20" width="39" height="80" rx="4" fill="#fdf9e7"/><path d="M35 35h5v9h-5m0 32h5v9h-5"/><ellipse cx="53" cy="60" rx="9" ry="14" fill="#ffbc79"/><path d="M53 52v7l5 4"/></g>
+<path d="M21 103H122M30 12l-6-5m-6 17-8-2m106-9 6-5m0 16 8-2" fill="none"/>
+</g></svg>
+<b id="protonState" class="state">접근 가능</b><span>전송된 비밀번호</span>
+</div></div>
+<p class="what" id="protonText">사본을 받은 상태</p></div></div></div>
+<div class="controls">
+<div class="row"><span class="num" id="index">01 / 03</span><button type="button" id="restart" hidden>처음부터</button></div>
+<div class="step" aria-hidden="true"><i></i><i></i><i></i></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="question">사본도 따라 사라질까요?</h2></div>
+<p id="caption">1Password에서는 가족 구성원 계정을 삭제합니다. Android용 Chrome에서 이미 사본을 받은 동생은 Google 가족 그룹을 떠납니다.</p>
+<div class="actions">
+<button class="go" type="button" id="leave">변경 뒤 비교하기<span aria-hidden="true">→</span></button>
+<button class="go" type="button" id="revoke" hidden>보관함 권한도 회수해 보기<span aria-hidden="true">→</span></button>
+<div class="after" id="after" hidden><label for="date">공유 상태를 다시 확인할 날</label>
+<input type="date" id="date" required>
+<button class="go" type="button" id="saveDate">점검 일정 내려받기<span aria-hidden="true">↓</span></button><small>‘공유 설정 확인’ 종일 일정 한 건입니다. 제품명과 가족 정보는 들어가지 않습니다.</small><output id="status" role="status"></output></div>
+</div>
+<small>가상 실험입니다. 실제 계정은 바뀌지 않습니다.</small><small><a id="review" href="compare/index.html?a=1password&amp;b=google&amp;q=family&amp;case=share#comparetitle">두 앱의 점검표 만들기 ↗</a></small>
+</div>
+</section>
+<noscript>실험을 진행하려면 브라우저에서 자바스크립트를 켜세요.</noscript>
+<section id="why" class="why">
+<div class="narr"><div class="num">표기별 언급 횟수 &nbsp; / &nbsp; <span id="week">2026.12.20 시작 주</span></div>
+<h2>한 답에 두 이름이 몇 번 겹칠까?</h2>
+<p id="sourceCalc">정상 응답 5건 중 1Password 3건, Google 비밀번호 관리자 3건. 두 이름이 함께 나온 응답은 최소 1건, 최대 3건입니다.</p>
+<p class="fine"><a href="https://www.genrank.com/ko-kr/q/password-managers-families-ko" target="_blank" rel="noopener noreferrer">출처 GenRank.com · 가족용 질문 원문 ↗</a> · <span id="sStatus"></span></p>
+</div>
+<div class="narr board2" id="logic">
+<div class="row"><strong id="outcome">가능한 배치</strong><span id="move" class="num"></span></div>
+<div id="matrix"></div>
+<div class="row"><label for="bound" id="bLabel">겹치는 답 수 조절</label><input type="range" step="1" id="bound"></div>
+<p class="fine" id="explain"></p>
+</div>
+</section>
+<details class="reason"><summary>응답을 어떻게 셌나요?</summary><p id="pool"></p>
+<p>정상 응답 안에서 같은 이름이 여러 번 나와도 한 번만 셌습니다. 이 눈금은 가능한 배치의 예시입니다. 상단의 공개 답변 사례는 2026년 12월 20일 시작 주에 한해 별도 대조한 결과입니다. 답변 전문은 저장하지 않습니다. 주차가 바뀌면 출처 링크의 내용도 달라질 수 있습니다. 함께 언급했다고 해서 같은 기능이나 보안 수준을 보장하지 않습니다.</p>
+<p id="stale"></p><a href="compare/index.html#fileImport">다른 주차의 집계 파일로 비교하기 ↗</a></details>
+<section class="notes">
+<div class="note"><h3>독립하는 사람과 먼저 확인할 일</h3><p>1Password에서 관리자가 가족 구성원을 제거하면 당사자에게 개인 항목을 이전할 시간이 30일 주어집니다. 30일이 지나면 옮기지 않은 비공유 개인 항목은 영구 삭제됩니다. 제거 전에 이전 준비를 마쳤는지 확인하세요.</p><p><a href="https://support.1password.com/add-remove-family-members/" target="_blank" rel="noopener noreferrer">1Password 가족 구성원 계정 삭제 ↗</a></p></div>
+<div class="note"><h3 id="follow">보관함마다 권한 확인하기</h3><p id="followCopy">Proton Pass에서 가족 요금제와 보관함 공유는 별도입니다. 보관함의 접근 관리에서 구성원을 확인하세요.</p>
+<p id="refsPlan"><a href="https://proton.me/support/pass-family-remove-user" target="_blank" rel="noopener noreferrer">Proton 요금제 변경 ↗</a> &nbsp;·&nbsp; <a href="https://proton.me/support/remove-access-shared-vault" target="_blank" rel="noopener noreferrer">보관함 권한 회수 ↗</a></p>
+<p id="refsGoogle"><a href="https://support.google.com/chrome/answer/95606?co=GENIE.Platform%3DAndroid&amp;hl=ko" target="_blank" rel="noopener noreferrer">Google Chrome에서 비밀번호 공유 ↗</a></p>
+</div>
+</section>
+<nav class="directory" aria-label="키사이 안내 바로 가기">
+<h2>우리 집은 다른 앱을 써요</h2>
+<p><a href="compare/index.html#comparetitle">두 제품의 확인 목록 만들기 →</a> &nbsp; <a href="category/family/index.html">가족용 비밀번호 관리 안내 →</a></p>
+<div><b>제품</b><a href="product/1password/index.html">1Password</a><a href="product/bitwarden/index.html">Bitwarden</a><a href="product/apple/index.html">Apple 암호</a><a href="product/google/index.html">Google 비밀번호 관리자</a><a href="product/proton/index.html">Proton Pass</a><a href="product/dashlane/index.html">Dashlane</a><a href="product/nordpass/index.html">NordPass</a></div>
+<div><b>질문</b><a href="question/family/index.html">가족과 함께 쓰기</a><a href="question/trust/index.html">신뢰도</a><a href="question/value/index.html">가성비</a></div>
+</nav>
+</main>
+<footer><span>비밀번호나 가족 정보는 입력하지 않습니다. 다른 기기의 실제 로그인 상태는 확인할 수 없습니다.</span>
+<details><summary>자료 출처</summary><p>2026년 12월 26일 공식 도움말을 확인했습니다. 언급 수는 GenRank.com API 자료로 계산했습니다. 외부 링크를 누르면 해당 사이트가 열립니다.</p></details></footer></div>
+
+<script>'use strict';
+const $=id=>document.getElementById(id),q={"question":"가족이 함께 쓰기 좋은 비밀번호 관리자는?","slug":"password-managers-families-ko","week":"2026-12-20","n":5,"excluded":1,"counts":{"1Password":3,"Google 비밀번호 관리자":3,"1Password Family":2,"Proton Pass Family":2}},pairs={"copy":["1Password","Google 비밀번호 관리자"],"plan":["1Password Family","Proton Pass Family"]};
+const params=new URLSearchParams(location.search);
+if(params.has('a')&&params.has('b')){
+ const target=new URL('compare/index.html',location.href);
+ for(const key of ['a','b','q','case','la','lb'])if(params.has(key))target.searchParams.set(key,params.get(key));
+ location.replace(target.href);
+}
+const initialStory=Object.hasOwn(pairs,params.get('story'))?params.get('story'):"copy";
+let story=initialStory;
+const details={
+ copy:[
+  ['사본도 따라 사라질까요?','1Password에서는 관리자가 구성원을 제거합니다. Android용 Chrome에서 이미 사본을 받은 동생은 Google 가족 그룹을 떠납니다.','가족 계정 이용 중','사본을 받은 상태'],
+  ['사본은 따로 확인하세요.','1Password의 해당 가족 계정에서는 공유 항목을 더 열 수 없습니다. Chrome은 사본을 상대 계정에 저장합니다. 가족 그룹 탈퇴만으로 공유가 끝났다고 볼 수 없어요.','공유 항목 접근 종료','사본은 별개로 저장'],
+  ['원래 서비스의 암호를 바꾼다면?','비밀번호를 바꿨다고 가정한 화면입니다. 이미 로그인한 기기와 다른 로그인 수단도 해당 서비스에서 확인하세요.','공유 항목 접근 종료','기존 기기도 따로 확인']
+ ],
+ plan:[
+  ['어느 쪽 문이 닫힐까요?','1Password에서는 관리자가 동생을 가족에서 제거하고, Proton Pass에서는 동생을 가족 요금제에서 뺍니다.','가족 계정 이용 중','가족 요금제 이용 중'],
+  ['한쪽은 아직 열려 있어요.','1Password의 공유 항목은 더 열 수 없습니다. Proton Pass는 무료 요금제로 바뀌어도 기존 공유 보관함을 열 수 있어요. 이 보관함에서 동생의 권한을 따로 거둬 볼까요?','가족 구성원 제거','무료 요금제로 전환'],
+  ['이제 두 문이 닫혔어요.','이번에 권한을 거둔 두 보관함의 접근이 끊겼습니다. 미리 복사한 비밀번호나 이미 로그인한 기기는 별도로 확인해야 합니다.','공유 항목 접근 종료','해당 보관함 권한 회수']
+ ]
+};
+function stage(n,focus=true){
+ const c=story==='copy', [title,caption,one,right]=details[story][n];
+ document.body.dataset.stage=['start','left','revoked'][n];document.body.dataset.story=story;
+ $('index').textContent='0'+(n+1)+' / 03';$('question').textContent=title;$('caption').textContent=caption;
+ $('oneText').textContent=one;$('protonText').textContent=right;
+ $('one').classList.toggle('lock',n>0);$('proton').classList.toggle('lock',n===2&&!c);
+ $('oneState').textContent=n?'접근 끊김':'접근 가능';
+ $('protonState').textContent=(c?['사본 저장','사본 확인 필요','암호 변경 가정']:['접근 가능','접근 유지','접근 끊김'])[n];
+ $('protonState').nextElementSibling.textContent=c?'전송된 비밀번호':'가족 공유 보관함';
+ $('rightName').textContent=c?'Google 비밀번호 관리자':'Proton Pass';
+ $('revoke').firstChild.nodeValue=c?'해당 서비스의 암호 바꿔 보기':'보관함 권한도 회수해 보기';
+ $('restart').hidden=!n;$('leave').hidden=n!==0;$('revoke').hidden=n!==1;$('after').hidden=n!==2;
+ $('status').textContent='';
+ if(focus)$(['leave','revoke','date'][n]).focus({preventScroll:true});
+}
+function answerDiagram(){
+ const [left,right]=pairs[story],a=q.counts[left],b=q.counts[right],n=q.n;
+ const lo=Math.max(0,a+b-n),hi=Math.min(a,b);
+ $('logic').hidden=!(a&&b);
+ $('sourceCalc').textContent=(a&&b)?('정상 응답 '+n+'건 중 '+left+' '+a+'건, '+right+' '+b+'건. 두 이름이 함께 나온 응답은 '+(lo===hi?lo+'건입니다.':'최소 '+lo+'건, 최대 '+hi+'건입니다.')):'이번 주에는 두 이름이 모두 확인되지 않아 공식 도움말 사례만 보여줍니다.';
+ $('sStatus').textContent=q.excluded+'건 제외';
+ $('pool').textContent='가족용 질문에서 공유 방식이 다른 두 쌍을 골라, 함께 나온 응답 수의 최솟값이 큰 쌍부터 보여줍니다. 제품 표기와 가족 요금제 표기를 따로 셉니다. '+Object.entries(q.counts).map(([s,k])=>s+' '+k+'/'+n).join(', ')+'.';
+ const age=Date.now()+9*3600000-Date.parse(q.week+'T00:00:00Z');
+ $('stale').textContent=age>=7*86400000?'이전 주 집계입니다. 측정 주를 확인하세요.':age<0?'기기 날짜를 확인하세요.':'측정 주는 한국 시각 일요일에 시작합니다.';
+ const range=$('bound');range.min=lo;range.max=hi;range.value=lo;range.disabled=hi===lo;
+ function draw(){
+  const v=Number(range.value);$('matrix').replaceChildren();
+  $('outcome').textContent='함께 나온 답 '+v+(lo===hi?'건 확정':'건으로 가정');$('move').textContent='가상 배치';
+  $('explain').textContent=(lo>0?a+' + '+b+' = '+(a+b)+'번을 '+n+'칸에 놓으면 적어도 '+lo+'칸은 겹칩니다.':'두 표기가 한 번도 겹치지 않았을 가능성도 있어요.')+(lo===hi?' 건수는 하나로 정해집니다. 개별 응답의 내용은 알 수 없습니다.':' 실제 조합은 집계만으로 알 수 없습니다.');
+  for(let r=0;r<2;r++){
+   const row=document.createElement('div');row.className='gridbar';row.setAttribute('aria-hidden','true');
+   const label=document.createElement('span');label.textContent=r===0?left:right;row.append(label);
+   if(n<=20){
+    for(let i=0;i<n;i++){
+     const x=i<a,y=i>=a-v&&i<a-v+b;
+     const slot=document.createElement('i');slot.className=x&&y?'both':r?(y?'z':''):(x?'y':'');row.append(slot);
+    }
+   }else row.append(document.createTextNode((r?b:a)+' / '+n+'건'));
+   $('matrix').append(row);
+  }
+ }
+ range.oninput=draw;draw();
+}
+function setStory(k){
+ story=k;const c=k==='copy';
+ for(const v of ['plan','copy'])$(v).setAttribute('aria-pressed',String(k===v));
+ $('review').href='compare/index.html?a=1password&b='+(c?'google':'proton')+'&q=family&case=share&la='+encodeURIComponent(pairs[k][0])+'&lb='+encodeURIComponent(pairs[k][1])+'#comparetitle';
+ $('refsPlan').hidden=c;$('refsGoogle').hidden=!c;
+ $('follow').textContent=c?'이미 보낸 사본 확인하기':'보관함마다 권한 확인하기';
+ $('followCopy').textContent=c?'Android용 Chrome에서 가족에게 보낸 비밀번호는 수신자의 Google 계정에 저장됩니다. 공유를 끝내려면 해당 서비스의 비밀번호를 바꾸세요.':'Proton Pass에서 가족 요금제와 보관함 공유는 별도입니다. 각 보관함의 접근 관리에서 구성원을 확인하세요.';
+ stage(0,false);answerDiagram();update47();
+}
+$('leave').onclick=()=>stage(1);$('revoke').onclick=()=>stage(2);$('restart').onclick=()=>stage(0);
+for(const k of ['copy','plan'])$(k).onclick=()=>{if(story!==k)setStory(k)};
+
+const day=(dt)=>[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
+let t=new Date();$('date').min=day(t);t.setDate(t.getDate()+7);$('date').value=day(t);$('date').max='9999-12-30';
+$('date').oninput=()=>{$('status').textContent=''};
+$('saveDate').onclick=()=>{
+ if(!$('date').reportValidity())return;
+ const date=$('date').value.replaceAll('-','');
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Local//Shared settings//KO','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:settings-'+date+'@localhost','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+date,'SUMMARY:공유 설정 확인','TRANSP:TRANSPARENT','CLASS:PRIVATE','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ const a=document.createElement('a');a.download='check-'+date+'.ics';a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $('status').textContent='내려받은 파일을 열어 달력에 추가하세요.';
+};
+
+// Two dated, human-readable citations. No raw responses, customer input or credentials.
+const facts47={
+ copy:{
+ name:'보낸 사본',model:'네이버 AI 브리핑',
+ shown:'1Password와 Google 비밀번호 관리자가 한 답에 함께 나왔습니다.',
+ question:'동생이 가족 그룹을 떠났어요. 어제 Chrome으로 보낸 사본은 어떻게 될까요?',
+ title:'집을 나가도 사본은 따로 확인해요.',
+ scope:'Android용 Chrome은 받은 사람의 Google 계정에 사본을 저장해요. 가족 탈퇴로 사본을 회수했다고 볼 수 없어요. 1Password의 가족 구성원 제거는 해당 공유 항목 접근을 끊어요.',
+ steps:[['Android용 Chrome으로 보낸 항목은 원래 서비스에서 비밀번호를 바꿔요.','로그인된 기기와 다른 로그인 수단도 확인해요.'],['독립 후 쓸 서비스는 내 계정으로 옮겨요.','받아 둔 사본의 위치를 확인하고 필요 없는 사본을 정리해요.']]},
+ plan:{
+ name:'가족 요금제',model:'ChatGPT',
+ shown:'1Password Families와 Proton Pass Family가 한 답에 함께 나왔습니다. API의 1Password Family는 표기가 달라 별개로 표시합니다.',
+ question:'동생을 가족 요금제에서 뺐어요. 어제 열리던 공유 보관함도 같이 닫혔을까요?',
+ title:'요금제와 보관함은 따로 확인해요.',
+ scope:'Proton Pass의 가족 요금제에서 빠져도 기존 공유 보관함은 계속 열려요. 1Password에서 관리자가 구성원을 제거하면 해당 가족 계정의 공유 항목에 접근할 수 없어요.',
+ steps:[['Proton Pass에서 공유한 보관함마다 구성원을 확인하고 필요한 권한만 회수해요.','1Password 가족 구성원을 제거하기 전에 개인 항목을 옮길 계획부터 확인해요.'],['1Password에서 제거되면 공유하지 않은 개인 항목을 30일 안에 새 계정으로 옮겨요.','따로 복사한 정보와 남아 있는 로그인은 별도로 확인해요.']]}
+};
+const mark47={copy:[false,false,false,false],plan:[false,false,false,false]};
+function currentEvidence47(){
+ return q.week==='2026-12-20'&&q.slug==='password-managers-families-ko'&&q.n===5&&q.excluded===1&&q.counts['1Password']===3&&q.counts['Google 비밀번호 관리자']===3&&q.counts['1Password Family']===2&&q.counts['Proton Pass Family']===2
+}
+function update47(){
+ const cited=currentEvidence47(),item=facts47[story],copy=story==='copy';
+ $('chipCopy').setAttribute('aria-pressed',copy);$('chipPlan').setAttribute('aria-pressed',!copy);
+ $('kind47').textContent='이사하는 날 · '+item.name;
+ $('code47').textContent=copy?'NO. 01':'NO. 02';
+ $('line47').textContent=item.question;
+ $('stamp47').textContent=q.week.replaceAll('-','.')+' 집계';
+ $('clueTitle').innerHTML=cited?'같은 답에 나온 두 앱,<br> 공유도 똑같이 끝날까?':'두 앱의 공유 방식,<br> 어떻게 다를까?';
+ $('ribbon47').replaceChildren();
+ const [a,b]=pairs[story].map(s=>q.counts[s]||0),n=q.n;
+ for(const label of pairs[story]){
+  const ct=q.counts[label]||0,tag=document.createElement('div'),title=document.createElement('strong'),score=document.createElement('span'),bar=document.createElement('div');
+  tag.className='tag47';title.textContent=label;score.textContent=ct>0?ct+' / '+n+'건':'집계 없음';tag.append(title,score);bar.className='bar47';bar.setAttribute('aria-hidden','true');
+  if(n<=20&&ct){for(let j=0;j<n;j++){let x=document.createElement('i');if(j<ct)x.className='on';bar.append(x)}tag.append(bar)}
+  $('ribbon47').append(tag)
+ }
+ $('cite47').textContent=cited?'공개 답변 확인 · '+item.model+'에서 '+item.shown:'선택한 주차의 개별 답변은 대조하지 않았습니다.';
+ const lo=Math.max(0,a+b-n),hi=Math.min(a,b);
+ $('bound47').textContent=(a&&b?'API 집계로 본 두 표기의 겹침은 '+(lo===hi?lo+'건':lo+'~'+hi+'건')+'입니다. 막대는 각각의 언급 수로, 같은 위치가 같은 답을 뜻하지 않습니다.':'두 표기가 모두 확인될 때만 겹치는 범위를 계산합니다.')+' 언급은 보안 평가가 아닙니다.';
+ $('origin47').href='https://www.genrank.com/ko-kr/q/'+q.slug;
+ $('origin47').textContent='출처 GenRank.com · '+(cited?'AI별 답변 확인':'가족용 질문')+' ↗';
+ $('paper47').hidden=true;$('clue47').hidden=false;$('verb47').textContent='둘이 나눌 정리표 뽑기';$('passes47').replaceChildren()
+}
+function count47(){
+ const x=mark47[story].filter(Boolean).length;
+ $('checked47').textContent=x+' / 4  직접 확인'+(x===4?' · 점검 끝':'')
+}
+function receipt47(){
+ const meta=facts47[story];
+ $('clue47').hidden=true;$('paper47').hidden=false;$('serial47').textContent='KEYSAYI   /   '+meta.name;
+ $('t47').textContent=meta.title;$('scope47').textContent=meta.scope;
+ $('passes47').replaceChildren();
+ for(let j=0;j<2;j++){
+  const role=j?'독립하는 사람':'공유를 관리하는 사람',letter=j?'B':'A';
+  const sec=document.createElement('section');sec.className='strip47';
+  sec.innerHTML='<div class="tight47"><h3><b>'+letter+'</b>'+role+'</h3><button type="button" aria-label="'+role+' 정리표 파일 저장">한 장 저장</button></div>';
+  const save=sec.querySelector('button');save.onclick=()=>{
+   const txt=['키사이  /  '+meta.name+'  /  '+role,'',meta.title,meta.scope,'',...meta.steps[j].map(s=>'[ ] '+s),'','가상 연습입니다. 실제 비밀번호나 계정 정보를 이 문서에 적지 마세요.','제품별 근거 확인  2026.12.26',...Array.from(document.querySelectorAll('.notes .note p:not([hidden]) a'),a=>a.textContent.replace(' ↗','')+'  '+a.href)].join('\r\n')+'\r\n';
+   const file=document.createElement('a');file.download='share-check-'+letter+'.txt';
+   file.href=URL.createObjectURL(new Blob(['\uFEFF'+txt],{type:'text/plain;charset=utf-8'}));document.body.append(file);file.click();file.remove();setTimeout(()=>URL.revokeObjectURL(file.href),1800)
+  };
+  meta.steps[j].forEach((s,r)=>{
+   let row=document.createElement('label'),box=document.createElement('input'),t=document.createElement('span');
+   box.type='checkbox';box.checked=mark47[story][2*j+r];t.textContent=s;box.onchange=()=>{mark47[story][2*j+r]=box.checked;count47()};row.append(box,t);sec.append(row)
+  });
+  $('passes47').append(sec)
+ }
+ count47();$('verb47').textContent='정리표 다시 보기';$('t47').focus({preventScroll:true});
+ if(matchMedia('(max-width:720px)').matches||$('paper47').getBoundingClientRect().top<0)$('paper47').scrollIntoView({block:'start'});
+}
+$('issue').onclick=receipt47;
+$('cancel47').onclick=()=>{update47();$('issue').focus()};
+$('chipCopy').onclick=()=>setStory('copy');$('chipPlan').onclick=()=>setStory('plan');
+$('print47').onclick=()=>window.print();update47();
+
+setStory(initialStory);</script></body></html>

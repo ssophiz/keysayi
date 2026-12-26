@@ -1,6 +1,6 @@
 const {chromium}=require(process.env.KEYSAYI_PLAYWRIGHT||'playwright-core');
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
-const out=path.join(__dirname,'dist'),url=pathToFileURL(path.join(out,'index.html')).href;
+const out=path.join(__dirname,'dist'),url=pathToFileURL(path.join(out,'tickets.html')).href;
 (async()=>{
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{

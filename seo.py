@@ -275,7 +275,7 @@ def render(group, key, records, measurements):
 <p class="source">공유할 페이지 주소{anchor(canonical,canonical,'url')}</p></article>
 {guide if group != 'category' else ''}</main>
 <footer>{anchor(ROOT_LINK,'가족 공유 실험 열기')} · {anchor(COMPARE,'두 제품 비교하기')}<p>공식 도움말 확인일 2026.12.26 · 요금제와 기기에 따라 절차가 다릅니다.</p>
-<details><summary>제작 정보</summary><p>OpenAI ChatGPT와 Codex가 자료 조사, 요약과 구현을 주도했습니다.</p></details></footer></body></html>'''
+</footer></body></html>'''
 
 
 def generate(root=ROOT):
@@ -284,7 +284,7 @@ def generate(root=ROOT):
     records = {p['id']:p for p in json.loads((root/'evidence.json').read_text('utf8'))}
     if set(records) != set(PAIR):
         raise ValueError('Update the product list')
-    files, paths = {}, [BASE, BASE+'compare/']
+    files, paths = {}, [BASE, BASE+'tickets.html', BASE+'compare/']
     for group, entries in [('product', records), ('question', TOPIC), ('category', ['family'])]:
         for key in entries:
             url = f'{group}/{key}/'
@@ -298,8 +298,8 @@ def generate(root=ROOT):
     sitemap += ''.join(f'  <url><loc>{h(url)}</loc></url>\n' for url in paths)+'</urlset>\n'
     files['sitemap.xml'] = sitemap.encode()
     files['robots.txt'] = ('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n').encode()
-    files['og.png'] = make_og('동생이 독립하면', '열쇠도 사라질까?', '가족 공유 실험실',
-                              '두 화면으로 살펴보는 가족 요금제와 보관함 권한의 차이')
+    files['og.png'] = make_og('동생이 이사 갔다.', '아직 열리는 쪽은?', '열쇠 반납실',
+                              '두 이름이 자주 등장한 답에서 출발하는 세 문제')
     files['compare-og.png'] = make_og('우리 집에서 쓰는', '두 앱을 골라 보세요.', '비밀번호 관리자 비교',
                                       '공유 종료와 계정 복구를 제품별 공식 도움말로 확인하세요.', '#ffcd96')
     for name, data in files.items():

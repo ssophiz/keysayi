@@ -32,7 +32,13 @@ def build(data,guide=False):
     (dest/'compare'/'index.html').write_text(rendered,encoding='utf8')
     if data is not None:
         import stories
-        (dest/'index.html').write_text(stories.render(data,encode),encoding='utf8')
+        (dest/'tickets.html').write_text(stories.render(data,encode),encoding='utf8')
+        room=(R/'room.html').read_text('utf8')
+        for marker,filename in [('__KEYS__','keyart.js'),('__ENGINE__','locks.js'),('__CSS__','room.css'),('__ROOM__','room.js')]:
+            room=room.replace(marker,(R/filename).read_text('utf8'))
+        room=room.replace('__DATA__',encode(data)).replace('__RULES__',encode(evidence))
+        (dest/'index.html').write_text(room,encoding='utf8')
+        (dest/'week.json').write_text(encode(data),encoding='utf8')
     print('Built','GUIDE' if guide else 'DEMO' if data is None else 'GENRANK API',len(rendered))
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

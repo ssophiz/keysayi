@@ -1,8 +1,28 @@
-# 키사이
+# 키사이 · 열쇠 반납실
 
 동생이 독립하는 날, 집 열쇠는 돌려받았습니다. 같이 쓰던 비밀번호는 어떻게 정리해야 할까요?
 
-[두 화면 실험](https://keysayi.ssophiz.chatgpt.site/)에서 가족 공유를 그만뒀을 때 동생에게 무엇이 남는지 확인하세요. [보낸 사본](https://keysayi.ssophiz.chatgpt.site/?story=copy)과 [가족 요금제](https://keysayi.ssophiz.chatgpt.site/?story=plan)를 각각 고르면 보관함을 함께 쓰는 경우, 사본을 보낸 경우, 요금제만 바꾼 경우를 구별해 볼 수 있습니다. 가상 예시라서 계정 상태를 조회하거나 바꾸지 않습니다.
+[열쇠 반납실 열기](https://keysayi.ssophiz.chatgpt.site/) · [인터넷 없이 실행](dist/index.html) · [원자료](sample/snapshot.json)
+
+### 두 열쇠 고르기
+
+가성비 화면에서 열쇠 하나를 골라 보세요. 가족 요금제를 떠나도 보관함 멤버 자격이 남는 경우와 조직에서 빠진 뒤 일부 기기에 읽기 전용 사본이 잠시 남는 경우는 다릅니다. 제품별 설명 아래에 각각 [Proton](https://proton.me/support/pass-family-remove-user)과 [Bitwarden](https://bitwarden.com/help/remove-users/)의 근거 문서가 있습니다. 틀려도 바로 다시 풀 수 있습니다.
+
+‘계산 보기’에서 같은 두 표기를 세 가지 질문에 걸쳐 비교하세요. ‘Bitwarden’과 ‘프로톤 패스’에 대한 2026년 12월 20일 시작 주 GenRank.com API v2 결과입니다.
+
+|질문|정상 응답|Bitwarden|프로톤 패스|같이 나온 답|
+|---|---:|---:|---:|---:|
+|[가성비](https://www.genrank.com/ko-kr/q/password-managers-offer-value-ko)|5|5|4|4|
+|[신뢰도](https://www.genrank.com/ko-kr/q/trusted-password-managers-ko)|5|5|1|1|
+|[가족용](https://www.genrank.com/ko-kr/q/password-managers-families-ko)|5|3|1|0~1|
+
+질문별로 응답 한 건이 집계에서 제외됐습니다. 11개, 7개, 13개 표기를 질문별로 둘씩 묶어 55 + 21 + 78 = 154쌍을 확인했습니다. 이 중 네 번 이상 겹칠 수 있는 경우는 첫 행 한 쌍뿐입니다. 같은 제품의 다른 요금제명과 별칭은 합산하지 않습니다. 표기 빈도로 보안 수준이나 추천 여부를 판정하지 않습니다.
+
+각 문제는 그 질문에 나온 표기 중 서로 다른 제품의 도움말을 확인할 수 있는 두 이름을 고릅니다. 함께 등장한 응답 수의 하한, 상한이 큰 순으로 선택합니다. 동률이면 앞선 문제에서 덜 다룬 제품을 우선하며 남은 동률은 locks.js의 고정 순서로 정합니다. 선택에 따라 문제와 정답, 해설, 후속 점검표가 바뀝니다. 도움말의 모든 비교가 가능한 것은 아니며 제시한 작업과 범위에서만 판단합니다.
+
+진도 저장은 기본적으로 꺼져 있습니다. 켜면 로컬 저장소에 문제와 제품 조합, 주차, 채점 여부, 마지막 문제와 만료 시각을 기록합니다. 마지막 답변으로부터 7일이 지난 뒤 사이트를 다시 열면 지웁니다. 새 주차의 문제는 별도로 시작합니다. 저장을 해제하면 기록을 즉시 지웁니다. 본인의 비밀번호나 가족 정보는 입력하지 않습니다.
+
+[두 화면 실험](https://keysayi.ssophiz.chatgpt.site/tickets.html)에서 가족 공유를 그만뒀을 때 동생에게 무엇이 남는지 확인하세요. [보낸 사본](https://keysayi.ssophiz.chatgpt.site/?story=copy)과 [가족 요금제](https://keysayi.ssophiz.chatgpt.site/?story=plan)를 각각 고르면 보관함을 함께 쓰는 경우, 사본을 보낸 경우, 요금제만 바꾼 경우를 구별해 볼 수 있습니다. 가상 예시라서 계정 상태를 조회하거나 바꾸지 않습니다.
 
 ## 두 사람이 나눌 정리표
 
@@ -46,11 +66,17 @@ Python 3.11 이상에서 다음 명령으로 테스트와 앱 빌드를 실행�
 
 ```text
 python -B -m unittest discover
-python -B build.py
+python -B build.py --input sample/snapshot.json
 python -B seo.py
+node test-locks.cjs
+node test-editions.cjs
+node test-booth.cjs
+node assert-comparison.cjs
 ```
 
 ## 주간 갱신
+
+위 브라우저 테스트는 로컬 Chrome과 playwright-core를 사용합니다. test-editions.cjs는 모의 응답만 사용해 실패, 지연, 잘못된 자료, 시간 초과, 재시도, 주차가 달라졌을 때의 저장과 삭제를 검증합니다. 앱은 열 때 같은 배포의 week.json을 확인하고, 새 자료가 있을 때 사용자가 직접 전환합니다. 배포 파일을 한 번에 갱신하세요. 오프라인 열기는 빌드에 포함된 자료로 작동합니다.
 
 `python -B refresh.py --check`는 로컬 파일만 확인합니다. 한국 시각 일요일부터 다음 주차 확인을 안내합니다. 서버 등에서 기존 비공개 환경변수 GENRANK_API_KEY를 사용할 수 있다면 `python -B refresh.py`가 주차 변경 시에만 공식 도메인을 조회합니다. 결과 코드 0은 유효한 이번 주 자료, 3은 갱신 대기, 1은 실패입니다. 새 자료가 완전하지 않으면 기존 파일을 유지합니다. 유효한 새 주 자료를 가져오면 `python -B build.py`와 `python -B seo.py`를 순서대로 실행하고 dist를 검토하세요. 최초 실측 자료는 sample 폴더에 별도로 있습니다. 이 프로젝트는 예약 작업이나 배포를 등록하지 않습니다.
 
@@ -71,6 +97,6 @@ python -B seo.py
 
 ## 제작과 데이터 처리
 
-OpenAI ChatGPT와 Codex가 기획, 자료 조사, 구현, 시험, 문안과 시연 제작을 주도했습니다. AI는 이용자의 암호를 처리하지 않습니다. 기본 페이지를 연 뒤 외부 도움말을 클릭하지 않는 한 브라우저에서 별도의 데이터 조회가 필요하지 않습니다. 호스팅 제공자는 일반적인 웹 요청을 받을 수 있습니다. 저장한 메모는 이용자의 기기에 남습니다.
+계정이나 비밀번호를 입력하지 않습니다. 웹에서는 같은 사이트의 week.json만 직접 확인합니다. 호스팅 제공자는 일반적인 웹 요청을 받을 수 있습니다.
 
 실측을 공개할 때는 `dist/index.html`과 `dist/compare/index.html`에 포함되는 질문별 집계와 업체 문서 요약을 검토하세요. 원문 응답이나 키를 올리지 마세요. 사이트 전체나 전체 지수를 재배포하지 않습니다.
