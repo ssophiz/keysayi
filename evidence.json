@@ -1,0 +1,145 @@
+[
+  {
+    "id": "1password",
+    "name": "1Password",
+    "aliases": [
+      "1Password",
+      "1Password Family",
+      "1Password Families",
+      "원패스워드"
+    ],
+    "share": {
+      "text": "가족 관리자가 구성원을 삭제하면 그 사람은 모든 공유 항목에 접근할 수 없게 됩니다. 공유하지 않은 개인 항목은 30일 안에 새 계정으로 옮겨야 합니다.",
+      "url": "https://support.1password.com/add-remove-family-members/",
+      "source": "가족 구성원 삭제"
+    },
+    "recover": {
+      "text": "가족 관리자가 복구를 시작하고 본인이 새 계정 암호를 정하면 관리자가 복구를 마칩니다. 관리자도 도움을 받을 수 있도록 두 명 이상을 두길 권합니다.",
+      "url": "https://support.1password.com/recovery/",
+      "source": "가족 계정 복구"
+    }
+  },
+  {
+    "id": "bitwarden",
+    "name": "Bitwarden",
+    "aliases": [
+      "Bitwarden",
+      "Bitwarden Families",
+      "Bitwarden Premium",
+      "비트워든"
+    ],
+    "share": {
+      "text": "구성원을 조직에서 삭제하면 공유 보관함 접근이 끊깁니다. 일부 오프라인 기기에는 읽기 전용 사본이 잠시 남을 수 있어 노출 우려가 있는 암호는 바꾸세요.",
+      "url": "https://bitwarden.com/help/remove-users/",
+      "source": "조직 구성원 삭제"
+    },
+    "recover": {
+      "text": "Families 등 유료 이용자는 긴급 연락처를 미리 정할 수 있습니다. 본인 승인이나 대기 기간 경과 후, 지정 권한에 따라 개인 보관함 열람 또는 계정 인수가 가능합니다.",
+      "url": "https://bitwarden.com/help/emergency-access/",
+      "source": "긴급 접근 권한"
+    }
+  },
+  {
+    "id": "apple",
+    "name": "Apple 암호",
+    "aliases": [
+      "Apple Passwords",
+      "Apple 암호",
+      "애플 암호",
+      "애플 비밀번호 (Passwords)",
+      "Apple 계열 비밀번호 관리 기능",
+      "iCloud Keychain",
+      "iCloud 키체인"
+    ],
+    "share": {
+      "text": "공유 암호 그룹에서 구성원을 삭제해도 그 사람이 이전 암호로 해당 서비스에 계속 접근할 수 있습니다. 접근을 끝내려면 해당 서비스의 암호도 바꾸세요.",
+      "url": "https://support.apple.com/ko-kr/guide/personal-safety/ips3ce9f6e15/web",
+      "source": "공유 암호 관리"
+    },
+    "recover": {
+      "text": "미리 지정한 복구 연락처가 코드를 알려 주면 본인이 Apple 계정 암호를 재설정할 수 있습니다. 복구 연락처에게 내 계정에 접근할 권한은 없습니다.",
+      "url": "https://support.apple.com/ko-kr/102641",
+      "source": "계정 복구 연락처"
+    }
+  },
+  {
+    "id": "google",
+    "name": "Google 비밀번호 관리자",
+    "aliases": [
+      "Google 비밀번호 관리자",
+      "Google Password Manager",
+      "구글 비밀번호 관리자",
+      "Google 기본 관리자"
+    ],
+    "share": {
+      "text": "Android용 Chrome에서 가족에게 공유하면 저장된 비밀번호의 사본을 보냅니다. 공유를 끝내려면 해당 서비스에서 비밀번호를 바꾸세요.",
+      "url": "https://support.google.com/chrome/answer/95606?co=GENIE.Platform%3DAndroid&hl=ko",
+      "source": "Chrome 비밀번호 공유"
+    },
+    "recover": {
+      "text": "가족이나 친구를 Google 계정 복구 연락처로 초대할 수 있습니다. 초대는 7일간 유효하며, 상대가 수락한 뒤 7일이 지나야 복구를 도울 수 있습니다.",
+      "url": "https://support.google.com/accounts/answer/183723?hl=ko",
+      "source": "계정 복구 옵션"
+    }
+  },
+  {
+    "id": "proton",
+    "name": "Proton Pass",
+    "aliases": [
+      "Proton Pass",
+      "Proton Pass Family",
+      "Proton Pass Free",
+      "프로톤 패스",
+      "프로톤 패스 패밀리"
+    ],
+    "share": {
+      "text": "가족 요금제에서 제외되면 무료 요금제로 바뀌지만 기존 공유 보관함에는 계속 접근할 수 있습니다. 공유를 끝내려면 보관함 권한도 따로 확인하세요.",
+      "url": "https://proton.me/support/pass-family-remove-user",
+      "source": "가족 요금제 탈퇴 후 권한"
+    },
+    "recover": {
+      "text": "미리 보관한 12단어 복구 문구를 쓰면 Proton 계정 암호를 재설정하면서 저장한 비밀번호 등 암호화된 데이터도 함께 복구할 수 있습니다.",
+      "url": "https://proton.me/support/recovery-phrase",
+      "source": "계정과 데이터 복구"
+    }
+  },
+  {
+    "id": "dashlane",
+    "name": "Dashlane",
+    "aliases": [
+      "Dashlane",
+      "대시레인",
+      "Dashlane Friends & Family",
+      "Dashlane Family"
+    ],
+    "share": {
+      "text": "공유 초대를 수락하기 전에는 초대를 취소하고, 수락한 뒤에는 항목 접근 권한을 회수합니다. 상대는 별도 알림을 받지 않고 다음 로그인 때부터 항목이 보이지 않습니다.",
+      "url": "https://support.dashlane.com/hc/en-us/articles/36743742545554-Edit-or-revoke-access-for-a-shared-item",
+      "source": "항목별 공유 종료"
+    },
+    "recover": {
+      "text": "복구 키를 쓰려면 미리 생성한 28자 키를 계정 밖에 보관해야 합니다. 복구할 때 이메일이나 인증 앱의 코드로 본인 확인도 거칩니다.",
+      "url": "https://support.dashlane.com/hc/en-us/articles/39782935793810-Overview-Dashlane-s-account-recovery-key",
+      "source": "계정 복구 키"
+    }
+  },
+  {
+    "id": "nordpass",
+    "name": "NordPass",
+    "aliases": [
+      "NordPass",
+      "NordPass Family",
+      "노드패스"
+    ],
+    "share": {
+      "text": "공유 항목의 소유자는 다른 사람의 접근 권한을 회수할 수 있습니다. 소유권을 넘기면 나에게 그 권한이 남지 않으므로 현재 소유자를 먼저 확인하세요.",
+      "url": "https://nordpass.com/features/secure-password-sharing/",
+      "source": "공유 항목의 소유권"
+    },
+    "recover": {
+      "text": "마스터 비밀번호를 잊었을 때는 계정 설정 시 보관한 24자리 복구 코드로 새 비밀번호를 정할 수 있습니다. 코드도 없으면 별도의 계정 초기화 안내를 확인하세요.",
+      "url": "https://support.nordpass.com/hc/en-us/articles/360002376657-What-if-I-forgot-my-NordPass-Master-Password",
+      "source": "마스터 비밀번호 복구"
+    }
+  }
+]
